@@ -50,8 +50,9 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Restaurant",
+      "@type": ["LocalBusiness", "Restaurant"],
       "name": "{{ post.shop_name }}",
+      "url": "{{ site_url }}/ramen/{{ post.id }}",
       "image": "{{ og_image_abs }}",
       "address": {
         "@type": "PostalAddress",
@@ -64,7 +65,8 @@
         "longitude": {{ post.lng|default(0) }}
       },
       "servesCuisine": "Japanese Ramen{% if post.style_label %}, {{ post.style_label }}{% endif %}",
-      "description": {{ post.one_liner | tojson }}
+      "description": {{ post.one_liner | tojson }}{% if post.hours %},
+      "openingHours": {{ post.hours | tojson }}{% endif %}
     }
     </script>
 
