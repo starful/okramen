@@ -50,7 +50,16 @@
                             <td>
                                 <div class="compare-tag-list">
                                     {% for cat in (item.categories or [])[:6] %}
-                                    <span class="compare-tag{% if loop.first %} highlight{% endif %}">{{ cat }}</span>
+                                    {% set vibe = cat|lower %}
+                                    {% if vibe == 'local gem' %}
+                                    <span class="shop-tag vibe-badge vibe-badge--gem">💎 {{ cat }}</span>
+                                    {% elif vibe == 'premium' %}
+                                    <span class="shop-tag vibe-badge vibe-badge--premium">⭐ {{ cat }}</span>
+                                    {% elif vibe == 'late night' %}
+                                    <span class="shop-tag vibe-badge vibe-badge--night">🌙 {{ cat }}</span>
+                                    {% else %}
+                                    <span class="shop-tag{% if loop.first %} highlight{% endif %}">{{ cat }}</span>
+                                    {% endif %}
                                     {% endfor %}
                                 </div>
                             </td>

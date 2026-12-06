@@ -755,11 +755,18 @@ body.compare-bar-active { padding-bottom: 90px; }
   color: #c0392b; cursor: pointer; font-size: 0.8rem;
 }
 .compare-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.compare-tag {
+.compare-empty { padding: 28px 12px; text-align: center; color: #666; }
+
+/* Shared style/personality tag chip — used on /compare and the shop detail page */
+.shop-tag {
+  display: inline-flex; align-items: center; gap: 4px;
   background: #f3f4f6; border-radius: 999px; padding: 3px 8px; font-size: 0.75rem;
 }
-.compare-tag.highlight { background: var(--compare-light); color: var(--compare); font-weight: 700; }
-.compare-empty { padding: 28px 12px; text-align: center; color: #666; }
+.shop-tag.highlight { background: var(--compare-light); color: var(--compare); font-weight: 700; }
+.vibe-badge { font-weight: 700; }
+.vibe-badge--gem { background: #ecfdf5; color: #059669; }
+.vibe-badge--premium { background: #fff7e6; color: #b45309; }
+.vibe-badge--night { background: #eef2ff; color: #4338ca; }
 
 /* A8.net partner buttons (text, not remote images) */
 .affiliate-box--a8 {

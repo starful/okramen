@@ -79,7 +79,20 @@
             <h1 class="detail-title">{{ post.h1_title }}</h1>
             <p class="detail-one-liner">{{ post.one_liner }}</p>
             <div class="detail-meta">
-                📍 {{ post.address }} | 🏷️ {{ (post.categories or [])|join(', ') }} | 📅 {{ post.date }}
+                📍 {{ post.address }} | 🏷️
+                {% for cat in (post.categories or []) %}
+                {% set vibe = cat|lower %}
+                {% if vibe == 'local gem' %}
+                <span class="shop-tag vibe-badge vibe-badge--gem">💎 {{ cat }}</span>
+                {% elif vibe == 'premium' %}
+                <span class="shop-tag vibe-badge vibe-badge--premium">⭐ {{ cat }}</span>
+                {% elif vibe == 'late night' %}
+                <span class="shop-tag vibe-badge vibe-badge--night">🌙 {{ cat }}</span>
+                {% else %}
+                <span class="shop-tag">{{ cat }}</span>
+                {% endif %}
+                {% endfor %}
+                | 📅 {{ post.date }}
             </div>
             {% if post.maps_url %}
             <p class="detail-maps">
