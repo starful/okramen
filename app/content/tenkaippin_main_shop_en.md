@@ -14,11 +14,11 @@ lang: en
 lat: 35.0355
 lng: 135.7811
 shop_name: Tenkaippin Main Shop
-summary: 'Tenkaippin Main Shop in Kyoto: Chicken ramen ramen — practical guide to
+summary: 'Tenkaippin Main Shop in Kyoto: Chicken ramen — practical guide to
   queues, ordering, and what to try. Confirm hours on Google Maps before visiting.'
 thumbnail: /static/images/tenkaippin_main_shop.jpg
-title: Tenkaippin Main Shop — Kyoto Chicken ramen ramen guide
-one_liner: Chicken ramen ramen at Tenkaippin Main Shop, Kyoto. Verify hours and holidays
+title: Tenkaippin Main Shop — Kyoto Chicken ramen guide
+one_liner: Chicken ramen at Tenkaippin Main Shop, Kyoto. Verify hours and holidays
   on Maps before you go.
 what_to_order: The shop’s signature bowl on the menu board.
 good_for: Trip planning before you land
