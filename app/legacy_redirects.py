@@ -51,6 +51,9 @@ GUIDE_REDIRECTS: dict[str, str] = {
     "ramen_ordering_hacks_ko": "/guide/how_to_order_ko",
     "ramen_inflation_prices_en": "/guide/ramen_prices_en",
     "ramen_inflation_prices_ko": "/guide/ramen_prices_ko",
+    # 2026-12: three overlapping price pages merged into ramen_prices_en
+    "ramen-prices-guide_en": "/guide/ramen_prices_en",
+    "japan-ramen-price-guide-2026_en": "/guide/ramen_prices_en",
     "female_solo_ramen_en": "/guide/solo_traveler_ramen_en",
     "female_solo_ramen_ko": "/guide/solo_traveler_ramen_ko",
     "family_friendly_ramen_en": "/guide",
