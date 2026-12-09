@@ -3,6 +3,11 @@ import os
 import markdown
 
 try:
+    from .leaked_frontmatter import strip_leaked_frontmatter
+except ImportError:
+    from leaked_frontmatter import strip_leaked_frontmatter
+
+try:
     from .ramen_md import loads_ramen_post
     from .ramen_practical import apply_practical_fields
 except ImportError:
@@ -52,4 +57,4 @@ def prepare_ramen_card_post(content_dir: str, ramen_id: str):
 
 
 def render_ramen_content(post) -> str:
-    return markdown.markdown(post.content, extensions=MARKDOWN_EXTENSIONS)
+    return markdown.markdown(strip_leaked_frontmatter(post.content), extensions=MARKDOWN_EXTENSIONS)

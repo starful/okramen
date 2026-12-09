@@ -6,6 +6,11 @@ import frontmatter
 import markdown
 
 try:
+    from .leaked_frontmatter import strip_leaked_frontmatter
+except ImportError:
+    from leaked_frontmatter import strip_leaked_frontmatter
+
+try:
     from .content_new import enrich_item
 except ImportError:
     from content_new import enrich_item
@@ -126,4 +131,4 @@ def load_guide_post(guide_dir: str, guide_id: str, logger=None):
 
 
 def render_guide_content(post) -> str:
-    return markdown.markdown(post.content, extensions=MARKDOWN_EXTENSIONS)
+    return markdown.markdown(strip_leaked_frontmatter(post.content), extensions=MARKDOWN_EXTENSIONS)
