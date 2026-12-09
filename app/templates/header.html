@@ -4,7 +4,9 @@
         <div class="header-top">
             <!-- 왼쪽: 가이드 버튼 -->
             <div class="header-left">
-                <a href="/guide" style="font-weight:bold; color:var(--accent-color); font-size: 0.95rem;">📖 Guide</a>
+                {% set _hl = lang if lang is defined and lang else (post.lang if post is defined and post and post.lang else 'en') %}
+                <a href="/guide{{ '?lang=ko' if _hl == 'ko' else '' }}" style="font-weight:bold; color:var(--accent-color); font-size: 0.95rem;">📖 {{ '가이드' if _hl == 'ko' else 'Guide' }}</a>
+                <a href="/finder{{ '?lang=ko' if _hl == 'ko' else '' }}" class="header-finder-link" style="font-weight:bold; color:var(--accent-color); font-size: 0.95rem; margin-left: 12px;">🔎 {{ '라멘 찾기' if _hl == 'ko' else 'Finder' }}</a>
             </div>
 
             <!-- 중앙: 로고 -->
@@ -22,7 +24,7 @@
                        class="lang-btn {% if post.lang == 'en' %}active{% endif %}">English</a>
                     <a href="{{ '/guide/' if 'guide' in request.path else '/ramen/' }}{{ base_id }}_ko" 
                        class="lang-btn {% if post.lang == 'ko' %}active{% endif %}">한국어</a>
-                {% elif request.path == '/guide' or request.path == '/compare' %}
+                {% elif request.path == '/guide' or request.path == '/compare' or request.path == '/finder' or request.path.startswith('/area/') %}
                     <a href="{{ request.path }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">English</a>
                     <a href="{{ request.path }}?lang=ko" class="lang-btn {% if lang == 'ko' %}active{% endif %}">한국어</a>
                 {% else %}

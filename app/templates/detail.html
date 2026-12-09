@@ -178,6 +178,11 @@
         </section>
         {% endif %}
 
+        <p class="area-hub-link">
+            {% if area_hub %}<a href="{{ area_hub.href }}">{% if post.lang == 'ko' %}{{ area_hub.name }} 라멘 전체 보기 →{% else %}All {{ area_hub.name }} ramen on OKRamen →{% endif %}</a>{% endif %}
+            <a href="{{ finder_href }}">{% if post.lang == 'ko' %}지역·스타일로 라멘 찾기 →{% else %}Find ramen by area and style →{% endif %}</a>
+        </p>
+
         <nav class="detail-footer-nav" aria-label="{% if post.lang == 'ko' %}페이지 이동{% else %}Page navigation{% endif %}">
             <a href="{{ post.footer_nav.map_href }}" class="back-btn">{{ post.footer_nav.map_label }}</a>
             <a href="{{ post.footer_nav.guide_href }}" class="back-btn back-btn--secondary">{{ post.footer_nav.guide_label }}</a>

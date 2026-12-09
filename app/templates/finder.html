@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KG83DN7X1L"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KG83DN7X1L');
+    </script>
+    {% if lang == 'ko' %}
+    <title>라멘 찾기: 지역·스타일로 일본 라멘 가게 고르기 | OKRamen</title>
+    <meta name="description" content="도쿄, 홋카이도, 후쿠오카, 교토, 오사카의 라멘 가게 {{ rows|length }}곳을 지역과 스타일(돈코츠·쇼유·미소·시오·츠케멘), 혼밥·심야 영업 여부로 골라 보세요.">
+    {% else %}
+    <title>Ramen Finder: Pick a Japan Ramen Shop by Area and Style | OKRamen</title>
+    <meta name="description" content="Filter {{ rows|length }} ramen shops in Tokyo, Hokkaido, Fukuoka, Kyoto and Osaka by area and style — tonkotsu, shoyu, miso, shio, tsukemen — plus solo-friendly and late-night picks.">
+    {% endif %}
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="{{ site_url }}/finder{{ '?lang=ko' if lang == 'ko' else '' }}" />
+    <link rel="alternate" hreflang="en" href="{{ site_url }}/finder" />
+    <link rel="alternate" hreflang="ko" href="{{ site_url }}/finder?lang=ko" />
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}/finder" />
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OKRamen">
+    <meta property="og:image" content="{{ site_url }}/static/images/logo.png">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {% include 'header.html' %}
+    <main class="content-wrapper hub-page finder-page">
+        <h1 class="hub-title">{{ '라멘 찾기' if lang == 'ko' else 'Ramen Finder' }}</h1>
+        <p class="hub-count">{% if lang == 'ko' %}어디에서, 어떤 라멘을 먹고 싶은지 고르면 맞는 가게만 남습니다.{% else %}Pick where you'll be and what you feel like — only matching shops stay on the list.{% endif %}</p>
+
+        <form class="finder-form" id="finder" onsubmit="return false">
+            <fieldset>
+                <legend>{{ '지역' if lang == 'ko' else 'Area' }}</legend>
+                <label class="finder-pill"><input type="radio" name="area" value="" checked> {{ '전체' if lang == 'ko' else 'All' }} <span>{{ rows|length }}</span></label>
+                {% for a in areas %}
+                <label class="finder-pill"><input type="radio" name="area" value="{{ a.slug }}"> {{ a.name }} <span>{{ a.count }}</span></label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>{{ '스타일' if lang == 'ko' else 'Style' }}</legend>
+                {% for s in styles %}
+                <label class="finder-pill"><input type="checkbox" name="style" value="{{ s.key }}"> {{ s.label }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>{{ '조건' if lang == 'ko' else 'Good for' }}</legend>
+                {% for f in features %}
+                <label class="finder-pill"><input type="checkbox" name="feature" value="{{ f.key }}"> {{ f.label }}</label>
+                {% endfor %}
+            </fieldset>
+            <p class="finder-status" aria-live="polite"><strong id="finder-count">{{ rows|length }}</strong> {{ '곳' if lang == 'ko' else 'shops' }} · <button type="button" id="finder-reset" class="finder-reset">{{ '초기화' if lang == 'ko' else 'Reset' }}</button></p>
+        </form>
+
+        <ul class="finder-list" id="finder-list">
+            {% for r in rows %}
+            <li class="finder-item" data-area="{{ r.area }}" data-styles="{{ r.styles|join('|') }}" data-features="{{ r.features|join('|') }}">
+                <a href="{{ r.link }}" class="finder-name">{{ r.name }}</a>
+                <span class="finder-area">{{ r.area_name }}</span>
+                <span class="finder-tags">{% for k in r.styles + r.features %}<span class="finder-tag">{{ style_label.get(k, k) }}</span>{% endfor %}</span>
+                <p class="finder-summary">{{ r.summary }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="finder-empty" id="finder-empty" hidden>{% if lang == 'ko' %}조건에 맞는 가게가 없어요. 조건을 하나 빼 보세요.{% else %}No shops match. Try removing one filter.{% endif %}</p>
+
+        <section class="hub-other">
+            <h2>{{ '지역별 라멘 가이드' if lang == 'ko' else 'Ramen by area' }}</h2>
+            <p class="hub-chips">
+                {% for a in areas if a.slug != 'other' %}<a class="hub-chip" href="/area/{{ a.slug }}{{ '?lang=ko' if lang == 'ko' else '' }}">{{ a.name }}</a>{% endfor %}
+            </p>
+        </section>
+        <p class="hub-note">{% if lang == 'ko' %}스타일과 조건은 각 가게 페이지의 분류를 기준으로 합니다. 영업시간은 방문 전에 지도에서 확인하세요.{% else %}Styles and tags come from each shop page. Always check hours on the map before you go.{% endif %}</p>
+    </main>
+    {% include 'footer.html' %}
+    <script src="/static/js/finder.js" defer></script>
+</body>
+</html>

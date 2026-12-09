@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KG83DN7X1L"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KG83DN7X1L');
+    </script>
+    <title>{{ page_title }} | OKRamen</title>
+    <meta name="description" content="{{ meta_desc }}">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    {% set path = '/area/' ~ slug %}
+    <link rel="canonical" href="{{ site_url }}{{ path }}{{ '?lang=ko' if lang == 'ko' else '' }}" />
+    <link rel="alternate" hreflang="en" href="{{ site_url }}{{ path }}" />
+    <link rel="alternate" hreflang="ko" href="{{ site_url }}{{ path }}?lang=ko" />
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ path }}" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ meta_desc }}">
+    <meta property="og:url" content="{{ site_url }}{{ path }}{{ '?lang=ko' if lang == 'ko' else '' }}">
+    <meta property="og:site_name" content="OKRamen">
+    <meta property="og:image" content="{{ site_url }}/static/images/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type="application/ld+json">{{ itemlist_json|safe }}</script>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main class="content-wrapper hub-page">
+        <nav class="hub-crumbs">
+            <a href="/{{ '?lang=ko' if lang == 'ko' else '' }}">{{ '지도' if lang == 'ko' else 'Map' }}</a> ›
+            <a href="/finder{{ '?lang=ko' if lang == 'ko' else '' }}">{{ '라멘 찾기' if lang == 'ko' else 'Finder' }}</a> ›
+            <span>{{ name }}</span>
+        </nav>
+        <h1 class="hub-title">{{ page_title }}</h1>
+        <p class="hub-count">{% if lang == 'ko' %}OKRamen에 소개한 {{ name }}의 라멘 가게 {{ shop_count }}곳{% else %}{{ shop_count }} {{ name }} ramen shops on OKRamen{% endif %}</p>
+
+        <section class="hub-intro">
+            {% for para in intro %}<p>{{ para }}</p>{% endfor %}
+        </section>
+
+        <section class="hub-tips">
+            <h2>{{ '어디서 먹을까' if lang == 'ko' else 'Where to eat' }}</h2>
+            <table class="hub-table">
+                <thead><tr><th>{{ '지역·요령' if lang == 'ko' else 'Area / tip' }}</th><th>{{ '설명' if lang == 'ko' else 'Why go' }}</th></tr></thead>
+                <tbody>
+                    {% for place, why in tips %}<tr><th scope="row">{{ place }}</th><td>{{ why }}</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        {% for style_label, items in groups %}
+        <section class="hub-group">
+            <h2>{{ style_label }} <span class="hub-group-count">{{ items|length }}</span></h2>
+            <div class="onsen-grid">
+                {% for shop in items %}
+                <a href="{{ shop.link }}" class="onsen-card">
+                    {% if shop.thumbnail %}<img src="{{ shop.thumbnail }}" alt="{{ shop.name }}" class="card-thumb" loading="lazy">{% endif %}
+                    <div class="card-content">
+                        <h3 class="card-title">{{ shop.name }}</h3>
+                        <p class="card-meta">{{ shop.address }}</p>
+                        <p class="card-summary">{{ shop.summary }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+
+        {% if guides %}
+        <section class="hub-guides">
+            <h2>{{ name }} {{ '라멘 가이드' if lang == 'ko' else 'ramen guides' }}</h2>
+            <ul>
+                {% for g in guides %}<li><a href="{{ g.link }}">{{ g.title }}</a></li>{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <section class="hub-other">
+            <h2>{{ '다른 지역' if lang == 'ko' else 'Other areas' }}</h2>
+            <p class="hub-chips">
+                {% for a in other_areas %}<a class="hub-chip" href="/area/{{ a.slug }}{{ '?lang=ko' if lang == 'ko' else '' }}">{{ a.name }}</a>{% endfor %}
+                <a class="hub-chip hub-chip--accent" href="/finder{{ '?lang=ko' if lang == 'ko' else '' }}">{{ '스타일로 찾기 →' if lang == 'ko' else 'Filter by style →' }}</a>
+            </p>
+        </section>
+
+        <p class="hub-note">{% if lang == 'ko' %}영업시간과 휴무일은 자주 바뀝니다. 방문 전에 각 가게 페이지의 지도 링크로 확인하세요.{% else %}Hours and closing days change often. Check each shop's map link before you go.{% endif %}</p>
+    </main>
+    {% include 'footer.html' %}
+</body>
+</html>

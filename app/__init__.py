@@ -41,6 +41,10 @@ except ImportError:
         resolve_ramen_redirect,
     )
 from werkzeug.utils import safe_join
+try:
+    from . import ramen_hubs
+except ImportError:
+    import ramen_hubs
 
 try:
     # Cloud Run / gunicorn package import path (app.__init__)
@@ -442,6 +446,90 @@ def compare_page():
         meta_desc=meta_desc,
     )
 
+
+def _hub_lang():
+    lang = request.args.get("lang", "en")
+    return lang if lang in ("en", "ko") else "en"
+
+
+def _guide_links(base_ids, lang):
+    by_id = {g.get("id"): g for g in CACHED_GUIDES.get(lang, [])}
+    out = []
+    for base in base_ids:
+        g = by_id.get(f"{base}_{lang}")
+        if g:
+            out.append({"link": f"/guide/{g['id']}", "title": g.get("title") or base})
+    return out
+
+
+@app.route("/area/<slug>")
+def area_hub(slug):
+    area = ramen_hubs.AREAS.get(slug)
+    if area is None:
+        abort(404)
+    lang = _hub_lang()
+    _ensure_ramen_cache()
+    rows = [r for r in ramen_hubs.shop_rows(CACHED_DATA.get("ramens", []), lang) if r["area"] == slug]
+    groups = [
+        (ramen_hubs.label(k, lang), items)
+        for k, items in ramen_hubs.group_by_style(rows)
+    ]
+    itemlist_json = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": area["title"][lang],
+        "numberOfItems": len(rows),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": f"{SITE_URL}{r['link']}", "name": r["name"]}
+            for i, r in enumerate((r for _k, items in ramen_hubs.group_by_style(rows) for r in items), 1)
+        ],
+    }, ensure_ascii=False).replace("</", "<\\/")
+    other_areas = [
+        {"slug": a, "name": ramen_hubs.AREAS[a]["name"][lang]}
+        for a in ramen_hubs.AREA_ORDER if a != slug
+    ]
+    return render_template(
+        "area.html",
+        lang=lang,
+        slug=slug,
+        area=area,
+        name=area["name"][lang],
+        page_title=area["title"][lang],
+        meta_desc=area["description"][lang],
+        intro=area["intro"][lang],
+        tips=area["tips"][lang],
+        groups=groups,
+        shop_count=len(rows),
+        guides=_guide_links(area["guides"], lang),
+        other_areas=other_areas,
+        itemlist_json=itemlist_json,
+    )
+
+
+@app.route("/finder")
+def ramen_finder():
+    lang = _hub_lang()
+    _ensure_ramen_cache()
+    rows = ramen_hubs.shop_rows(CACHED_DATA.get("ramens", []), lang)
+    counts = ramen_hubs.area_counts(rows)
+    areas = [
+        {"slug": a, "name": ramen_hubs.AREAS[a]["name"][lang], "count": counts.get(a, 0)}
+        for a in ramen_hubs.AREA_ORDER
+    ]
+    if counts.get("other"):
+        areas.append({"slug": "other", "name": ramen_hubs.OTHER_LABEL[lang], "count": counts["other"]})
+    styles = [{"key": k, "label": ramen_hubs.label(k, lang)} for k in ramen_hubs.STYLE_KEYS]
+    features = [{"key": k, "label": ramen_hubs.label(k, lang)} for k in ramen_hubs.FEATURE_KEYS]
+    return render_template(
+        "finder.html",
+        lang=lang,
+        rows=rows,
+        areas=areas,
+        styles=styles,
+        features=features,
+        style_label={k: ramen_hubs.label(k, lang) for k in ramen_hubs.STYLE_KEYS + ramen_hubs.FEATURE_KEYS},
+    )
+
 @app.route('/guide')
 def guide_list_all():
     lang = request.args.get('lang', 'en')
@@ -489,6 +577,15 @@ def ramen_detail(ramen_id):
     _enrich_ramen_detail_post(post)
     content_html = render_ramen_content(post)
     related_ramens = _related_ramens_for_post(post, limit=4)
+    lang_q = "?lang=ko" if post.get("lang") == "ko" else ""
+    area_slug = ramen_hubs.area_for(post.get("lat"), post.get("lng"))
+    area_hub = None
+    if area_slug in ramen_hubs.AREAS:
+        area_hub = {
+            "href": f"/area/{area_slug}{lang_q}",
+            "name": ramen_hubs.AREAS[area_slug]["name"]["ko" if lang_q else "en"],
+        }
+    finder_href = f"/finder{lang_q}"
     share_ctx = share_context(
         SITE_URL,
         ramen_id,
@@ -511,6 +608,8 @@ def ramen_detail(ramen_id):
         post=post,
         content=content_html,
         related_ramens=related_ramens,
+        area_hub=area_hub,
+        finder_href=finder_href,
         cross_site_links=cross_links_for(
             FAMILY_SITE_ID, lang, address=post.get("address")
         ),
@@ -617,6 +716,13 @@ def sitemap_xml():
     pages.append({"loc": f"{host}/about.html", "priority": "0.4", "changefreq": "monthly", "lastmod": about_lastmod})
     pages.append({"loc": f"{host}/contact.html", "priority": "0.35", "changefreq": "yearly", "lastmod": contact_lastmod})
     pages.append({"loc": f"{host}/privacy.html", "priority": "0.3", "changefreq": "yearly", "lastmod": privacy_lastmod})
+
+    # 도구 · 지역 허브
+    hub_lastmod = _file_lastmod(os.path.join(BASE_DIR, "ramen_hubs.py"), now_iso)
+    for suffix in ("", "?lang=ko"):
+        pages.append({"loc": f"{host}/finder{suffix}", "priority": "0.8", "changefreq": "weekly", "lastmod": hub_lastmod})
+        for area_slug in ramen_hubs.AREA_ORDER:
+            pages.append({"loc": f"{host}/area/{area_slug}{suffix}", "priority": "0.85", "changefreq": "weekly", "lastmod": hub_lastmod})
 
     # 라멘 가게 페이지 (CACHED_DATA 기준; lastmod = md file mtime when present)
     if 'ramens' in CACHED_DATA:
