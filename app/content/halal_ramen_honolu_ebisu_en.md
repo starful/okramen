@@ -11,17 +11,17 @@ lang: en
 lat: 35.648
 lng: 139.7101
 shop_name: Halal Ramen Honolu Ebisu
-summary: "Halal Ramen Honolu Ebisu in Tokyo: Chicken ramen ramen — practical guide\
+summary: "Halal Ramen Honolu Ebisu in Tokyo: Chicken ramen — practical guide\
   \ to queues, ordering, and what to try. Confirm hours on Google Maps before visiting."
 thumbnail: /static/images/halal_ramen_honolu_ebisu.jpg
-title: Halal Ramen Honolu Ebisu — Tokyo Chicken ramen ramen guide
-one_liner: Chicken ramen ramen at Halal Ramen Honolu Ebisu, Tokyo. Verify hours and
+title: Halal Ramen Honolu Ebisu — Tokyo Chicken ramen guide
+one_liner: Chicken ramen at Halal Ramen Honolu Ebisu, Tokyo. Verify hours and
   holidays on Maps before you go.
 what_to_order: The shop’s signature bowl on the menu board.
 good_for: Trip planning before you land
 ---
 
-**Overview:** Halal Ramen Honolu Ebisu is a chicken ramen ramen shop in Shibuya, Tokyo. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
+**Overview:** Halal Ramen Honolu Ebisu is a chicken ramen shop in Shibuya, Tokyo. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
 
 **The bowl:** First visit: order the signature bowl on the menu. Add extra chashu or noodles only if you want a heavier meal. Prices are typically roughly ¥1,000–¥1,300; many shops use ticket machines (cash only in some cases).
 

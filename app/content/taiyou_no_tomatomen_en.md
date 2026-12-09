@@ -17,7 +17,7 @@ summary: Discover Taiyou NO Tomatomen in Shinjuku, a unique ramen experience foc
   and how to get there for travelers.
 thumbnail: /static/images/taiyou_no_tomatomen.jpg
 title: "Taiyou NO Tomatomen – Shinjuku's Unique Tomato Ramen"
-one_liner: Chicken ramen ramen at Taiyou NO Tomatomen, Tokyo. Verify hours and holidays
+one_liner: Chicken ramen at Taiyou NO Tomatomen, Tokyo. Verify hours and holidays
   on Maps before you go.
 what_to_order: The shop’s signature bowl on the menu board.
 good_for: Trip planning before you land

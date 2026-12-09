@@ -12,11 +12,11 @@ lang: en
 lat: 34.7111
 lng: 135.4988
 shop_name: Ramen Yashichi
-summary: 'Ramen Yashichi in Osaka: Chicken ramen ramen — practical guide to queues,
+summary: 'Ramen Yashichi in Osaka: Chicken ramen — practical guide to queues,
   ordering, and what to try. Confirm hours on Google Maps before visiting.'
 thumbnail: /static/images/ramen_yashichi.jpg
 title: 'Ramen Yashichi Osaka: Complete Ticket & Visiting Guide'
-one_liner: Chicken ramen ramen at Ramen Yashichi, Osaka. Verify hours and holidays
+one_liner: Chicken ramen at Ramen Yashichi, Osaka. Verify hours and holidays
   on Maps before you go.
 what_to_order: The shop’s signature bowl on the menu board.
 good_for: Trip planning before you land
@@ -31,7 +31,7 @@ description: Learn how to navigate the numbered ticket system at Osaka's legenda
 
 
 
-**Intro:** Ramen Yashichi is a chicken ramen ramen shop in Kita, Osaka. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
+**Intro:** Ramen Yashichi is a chicken ramen shop in Kita, Osaka. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
 
 **Broth & noodles:** First visit: order the signature bowl on the menu. Add extra chashu or noodles only if you want a heavier meal. Prices are typically roughly ¥1,000–¥1,300; many shops use ticket machines (cash only in some cases).
 

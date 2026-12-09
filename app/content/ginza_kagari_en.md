@@ -8,17 +8,17 @@ lang: en
 lat: 35.6718
 lng: 139.7634
 shop_name: Ginza Kagari
-summary: "Ginza Kagari in Tokyo: Chicken ramen ramen — practical guide to queues,\
+summary: "Ginza Kagari in Tokyo: Chicken ramen — practical guide to queues,\
   \ ordering, and what to try. Confirm hours on Google Maps before visiting."
 thumbnail: /static/images/ginza_kagari.jpg
-title: Ginza Kagari — Tokyo Chicken ramen ramen guide
-one_liner: Chicken ramen ramen at Ginza Kagari, Tokyo. Verify hours and holidays on
+title: Ginza Kagari — Tokyo Chicken ramen guide
+one_liner: Chicken ramen at Ginza Kagari, Tokyo. Verify hours and holidays on
   Maps before you go.
 what_to_order: The shop’s signature bowl on the menu board.
 good_for: Trip planning before you land
 ---
 
-**Overview:** Ginza Kagari is a chicken ramen ramen shop in Chuo, Tokyo. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
+**Overview:** Ginza Kagari is a chicken ramen shop in Chuo, Tokyo. Use this page for trip planning — always confirm today's hours on Google Maps. This is editorial guidance, not the shop's official site.
 
 **The bowl:** First visit: order the signature bowl on the menu. Add extra chashu or noodles only if you want a heavier meal. Prices are typically roughly ¥1,000–¥1,300; many shops use ticket machines (cash only in some cases).
 
