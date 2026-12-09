@@ -1,7 +1,109 @@
 {
-  "last_updated": "2026-11-16",
+  "last_updated": "2026.12.09",
   "total_count": 209,
   "ramens": [
+    {
+      "id": "ramen_yoshiyama_shoten_ko",
+      "lang": "ko",
+      "title": "Ramen Yoshiyama Shoten — Hokkaido 미소 라멘 가이드",
+      "lat": 43.0611,
+      "lng": 141.3511,
+      "categories": [
+        "미소",
+        "현지인맛집"
+      ],
+      "thumbnail": "/static/images/ramen_yoshiyama_shoten.jpg",
+      "youtube_id": "",
+      "address": "Hokkaido, Sapporo",
+      "published": "2026-11-16",
+      "summary": "Hokkaido Ramen Yoshiyama Shoten — 미소 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
+      "link": "/ramen/ramen_yoshiyama_shoten_ko"
+    },
+    {
+      "id": "ramen_yoshiyama_shoten_en",
+      "lang": "en",
+      "title": "Ramen Yoshiyama Shoten — Hokkaido Miso ramen guide",
+      "lat": 43.0611,
+      "lng": 141.3511,
+      "categories": [
+        "Miso",
+        "Local Gem"
+      ],
+      "thumbnail": "/static/images/ramen_yoshiyama_shoten.jpg",
+      "youtube_id": "",
+      "address": "Hokkaido, Sapporo",
+      "published": "2026-11-16",
+      "summary": "Ramen Yoshiyama Shoten in Hokkaido: Miso ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "link": "/ramen/ramen_yoshiyama_shoten_en"
+    },
+    {
+      "id": "ramen_takahashi_shinjuku_en",
+      "lang": "en",
+      "title": "Ramen Takahashi Shinjuku: A Grilled Flying Fish Shio Ramen Worth the Detour",
+      "lat": 35.6938,
+      "lng": 139.7011,
+      "categories": [
+        "Shio",
+        "Local Gem"
+      ],
+      "thumbnail": "/static/images/ramen_takahashi_shinjuku.jpg",
+      "youtube_id": "NqbbBGlx2R4",
+      "address": "Tokyo, Shinjuku City",
+      "published": "2026-11-16",
+      "summary": "Ramen Takahashi Shinjuku serves a smoky ago-dashi shio broth that rewards a short walk from the station more than a long wait in line.",
+      "link": "/ramen/ramen_takahashi_shinjuku_en"
+    },
+    {
+      "id": "ramen_santouka_harajuku_ko",
+      "lang": "ko",
+      "title": "Ramen Santouka Harajuku — Tokyo 시오 라멘 가이드",
+      "lat": 35.6711,
+      "lng": 139.7011,
+      "categories": [
+        "시오",
+        "현지인맛집"
+      ],
+      "thumbnail": "/static/images/ramen_santouka_harajuku.jpg",
+      "youtube_id": "",
+      "address": "Tokyo, Shibuya",
+      "published": "2026-11-16",
+      "summary": "Tokyo Ramen Santouka Harajuku — 시오 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
+      "link": "/ramen/ramen_santouka_harajuku_ko"
+    },
+    {
+      "id": "ramen_santouka_harajuku_en",
+      "lang": "en",
+      "title": "Ramen Santouka Harajuku — 1F Shio ramen guide",
+      "lat": 35.6711,
+      "lng": 139.7011,
+      "categories": [
+        "Shio",
+        "Local Gem"
+      ],
+      "thumbnail": "/static/images/ramen_santouka_harajuku.jpg",
+      "youtube_id": "",
+      "address": "1F, 6-1-6 Jingumae, Shibuya City, Tokyo",
+      "published": "2026-11-16",
+      "summary": "Ramen Santouka Harajuku in 1F: Shio ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "link": "/ramen/ramen_santouka_harajuku_en"
+    },
+    {
+      "id": "ramen_nagi_shinjuku_en",
+      "lang": "en",
+      "title": "Ramen Nagi Shinjuku: A Shoyu Bowl Tucked Into Golden Gai's Late-Night Alleys",
+      "lat": 35.6941,
+      "lng": 139.7044,
+      "categories": [
+        "Shoyu",
+        "Local Gem"
+      ],
+      "thumbnail": "/static/images/ramen_nagi_shinjuku.jpg",
+      "youtube_id": "",
+      "address": "Tokyo, Shinjuku",
+      "published": "2026-11-16",
+      "summary": "A narrow, character-driven shoyu ramen counter inside Shinjuku's Golden Gai bar district, best suited to late-evening visits rather than lunch.",
+      "link": "/ramen/ramen_nagi_shinjuku_en"
+    },
     {
       "id": "yatai_ramen_mamigichan_en",
       "lang": "en",
@@ -64,7 +166,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/ramen_takahashi_ginza.jpg",
-      "youtube_id": "",
+      "youtube_id": "fIdAhQPMYXk",
       "address": "Tokyo, Ginza",
       "published": "2026-11-07",
       "summary": "Tokyo Ramen Takahashi Ginza — 쇼유 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -81,7 +183,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_takahashi_ginza.jpg",
-      "youtube_id": "",
+      "youtube_id": "fIdAhQPMYXk",
       "address": "Tokyo, Ginza",
       "published": "2026-11-07",
       "summary": "Ramen Takahashi Ginza in Tokyo: Shoyu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -498,7 +600,7 @@
     {
       "id": "chuka_soba_ginza_hachigou_ko",
       "lang": "ko",
-      "title": "Chuka Soba Ginza Hachigou — Tokyo 시오 라멘 가이드",
+      "title": "Chuka Soba Ginza Hachigou — Tokyo Shio Ramen in Ginza (시오 라멘)",
       "lat": 35.6698,
       "lng": 139.7686,
       "categories": [
@@ -509,7 +611,7 @@
       "youtube_id": "EOWVyUliNTo",
       "address": "Tokyo, Chuo",
       "published": "2026-11-07",
-      "summary": "Tokyo Chuka Soba Ginza Hachigou — 시오 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
+      "summary": "Ginza shio ramen with lighter, clearer broth—best visited during off-peak hours to avoid office-worker lunch rushes.",
       "link": "/ramen/chuka_soba_ginza_hachigou_ko"
     },
     {
@@ -594,7 +696,7 @@
       "youtube_id": "xX5HgGzBMmg",
       "address": "Tokyo, Minato",
       "published": "2026-11-07",
-      "summary": "Explore Afuri Roppongi, famous for its yuzu shio ramen. Get practical tips on what to order, queue management, how to reach it, and nearby alternatives.",
+      "summary": "AFURI Roppongi Crossing serves AFURI's yuzu shio ramen 3 minutes from Roppongi Station, with long hours and card payment. What's in the bowl, prices and when to go.",
       "link": "/ramen/afuri_roppongi_en"
     },
     {
@@ -642,7 +744,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_sen-no-kaze.jpg",
-      "youtube_id": "",
+      "youtube_id": "DmXL2muXX2Y",
       "address": "Kyoto, Nakagyo",
       "published": "2026-10-01",
       "summary": "A Nakagyo backstreet tonkotsu-shoyu counter favored by locals, worth the detour if you want a bowl away from the Kyoto Station crowds.",
@@ -700,40 +802,6 @@
       "link": "/ramen/ramen_shingen_en"
     },
     {
-      "id": "ramen_nagi_shinjuku_en",
-      "lang": "en",
-      "title": "Ramen Nagi Shinjuku: A Shoyu Bowl Tucked Into Golden Gai's Late-Night Alleys",
-      "lat": 35.6941,
-      "lng": 139.7044,
-      "categories": [
-        "Shoyu",
-        "Local Gem"
-      ],
-      "thumbnail": "/static/images/ramen_nagi_shinjuku.jpg",
-      "youtube_id": "",
-      "address": "Tokyo, Shinjuku",
-      "published": "2026-11-16",
-      "summary": "A narrow, character-driven shoyu ramen counter inside Shinjuku's Golden Gai bar district, best suited to late-evening visits rather than lunch.",
-      "link": "/ramen/ramen_nagi_shinjuku_en"
-    },
-    {
-      "id": "ramen_takahashi_shinjuku_en",
-      "lang": "en",
-      "title": "Ramen Takahashi Shinjuku: A Grilled Flying Fish Shio Ramen Worth the Detour",
-      "lat": 35.6938,
-      "lng": 139.7011,
-      "categories": [
-        "Shio",
-        "Local Gem"
-      ],
-      "thumbnail": "/static/images/ramen_takahashi_shinjuku.jpg",
-      "youtube_id": "",
-      "address": "Tokyo, Shinjuku City",
-      "published": "2026-11-16",
-      "summary": "Ramen Takahashi Shinjuku serves a smoky ago-dashi shio broth that rewards a short walk from the station more than a long wait in line.",
-      "link": "/ramen/ramen_takahashi_shinjuku_en"
-    },
-    {
       "id": "teshikaga_ramen_ko",
       "lang": "ko",
       "title": "Teshikaga Ramen — Hokkaido 쇼유 라멘 가이드",
@@ -744,7 +812,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/teshikaga_ramen.jpg",
-      "youtube_id": "",
+      "youtube_id": "89VS0A3waQY",
       "address": "Hokkaido, Sapporo",
       "published": "2026-07-27",
       "summary": "Hokkaido Teshikaga Ramen — 쇼유 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -761,7 +829,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/teshikaga_ramen.jpg",
-      "youtube_id": "",
+      "youtube_id": "89VS0A3waQY",
       "address": "Hokkaido, Sapporo",
       "published": "2026-07-27",
       "summary": "Teshikaga Ramen in Hokkaido: Shoyu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -836,40 +904,6 @@
       "link": "/ramen/ryukishin_rize_en"
     },
     {
-      "id": "ramen_yoshiyama_shoten_ko",
-      "lang": "ko",
-      "title": "Ramen Yoshiyama Shoten — Hokkaido 미소 라멘 가이드",
-      "lat": 43.0611,
-      "lng": 141.3511,
-      "categories": [
-        "미소",
-        "현지인맛집"
-      ],
-      "thumbnail": "/static/images/ramen_yoshiyama_shoten.jpg",
-      "youtube_id": "",
-      "address": "Hokkaido, Sapporo",
-      "published": "2026-11-16",
-      "summary": "Hokkaido Ramen Yoshiyama Shoten — 미소 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
-      "link": "/ramen/ramen_yoshiyama_shoten_ko"
-    },
-    {
-      "id": "ramen_yoshiyama_shoten_en",
-      "lang": "en",
-      "title": "Ramen Yoshiyama Shoten — Hokkaido Miso ramen guide",
-      "lat": 43.0611,
-      "lng": 141.3511,
-      "categories": [
-        "Miso",
-        "Local Gem"
-      ],
-      "thumbnail": "/static/images/ramen_yoshiyama_shoten.jpg",
-      "youtube_id": "",
-      "address": "Hokkaido, Sapporo",
-      "published": "2026-11-16",
-      "summary": "Ramen Yoshiyama Shoten in Hokkaido: Miso ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
-      "link": "/ramen/ramen_yoshiyama_shoten_en"
-    },
-    {
       "id": "ramen_touhichi_ko",
       "lang": "ko",
       "title": "Ramen Touhichi — Kyoto 쇼유 라멘 가이드",
@@ -914,7 +948,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/ramen_sora.jpg",
-      "youtube_id": "",
+      "youtube_id": "CFb8f1jLuKk",
       "address": "Hokkaido, Sapporo",
       "published": "2026-07-27",
       "summary": "Hokkaido Ramen Sora — 미소 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -931,7 +965,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_sora.jpg",
-      "youtube_id": "",
+      "youtube_id": "CFb8f1jLuKk",
       "address": "Hokkaido, Sapporo, Chuo Ward, Minami 3 Jonishi, 7 Chome−5-2",
       "published": "2026-07-27",
       "summary": "Ramen Sora in Hokkaido: Miso ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -948,7 +982,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/ramen_sharin.jpg",
-      "youtube_id": "",
+      "youtube_id": "SFD-A8B67O0",
       "address": "Tokyo, Chiyoda",
       "published": "2026-07-27",
       "summary": "Tokyo Ramen Sharin 츠케멘 가이드 — 면과 육수를 분리해 먹는 스타일, 웨이팅·주문 요령을 정리했습니다. 영업시간은 지도에서 재확인하세요.",
@@ -965,7 +999,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_sharin.jpg",
-      "youtube_id": "",
+      "youtube_id": "SFD-A8B67O0",
       "address": "Tokyo, Chiyoda",
       "published": "2026-07-27",
       "summary": "Ramen Sharin in Tokyo: tsukemen (dipping noodles) — practical notes on queues, ordering, and how to eat the bowl. Verify hours on Maps.",
@@ -1040,40 +1074,6 @@
       "link": "/ramen/ramen_sapporo_ichiryu_en"
     },
     {
-      "id": "ramen_santouka_harajuku_ko",
-      "lang": "ko",
-      "title": "Ramen Santouka Harajuku — Tokyo 시오 라멘 가이드",
-      "lat": 35.6711,
-      "lng": 139.7011,
-      "categories": [
-        "시오",
-        "현지인맛집"
-      ],
-      "thumbnail": "/static/images/ramen_santouka_harajuku.jpg",
-      "youtube_id": "",
-      "address": "Tokyo, Shibuya",
-      "published": "2026-11-16",
-      "summary": "Tokyo Ramen Santouka Harajuku — 시오 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
-      "link": "/ramen/ramen_santouka_harajuku_ko"
-    },
-    {
-      "id": "ramen_santouka_harajuku_en",
-      "lang": "en",
-      "title": "Ramen Santouka Harajuku — 1F Shio ramen guide",
-      "lat": 35.6711,
-      "lng": 139.7011,
-      "categories": [
-        "Shio",
-        "Local Gem"
-      ],
-      "thumbnail": "/static/images/ramen_santouka_harajuku.jpg",
-      "youtube_id": "",
-      "address": "1F, 6-1-6 Jingumae, Shibuya City, Tokyo",
-      "published": "2026-11-16",
-      "summary": "Ramen Santouka Harajuku in 1F: Shio ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
-      "link": "/ramen/ramen_santouka_harajuku_en"
-    },
-    {
       "id": "ramen_miyako_ko",
       "lang": "ko",
       "title": "라멘 미야코 (Ramen Miyako) 교토 히가시야마 – 현지인처럼 즐기는 돈코츠 라멘",
@@ -1084,7 +1084,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/ramen_miyako.jpg",
-      "youtube_id": "",
+      "youtube_id": "lyyF-SWg6m4",
       "address": "Kyoto, Higashiyama",
       "published": "2026-07-27",
       "summary": "교토 히가시야마에 위치한 라멘 미야코는 진하고 깊은 맛의 돈코츠 라멘으로 현지인의 사랑을 받는 곳입니다. 첫 방문자를 위한 주문 가이드, 웨이팅 팁, 그리고 주변 라멘 대안까지 실전 노하우를 담았습니다.",
@@ -1101,7 +1101,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_miyako.jpg",
-      "youtube_id": "",
+      "youtube_id": "lyyF-SWg6m4",
       "address": "Kyoto, Higashiyama",
       "published": "2026-07-27",
       "summary": "Discover Ramen Miyako, a cherished local gem in Kyoto's historic Higashiyama district, specializing in rich, traditional Tonkotsu ramen. This guide offers practical tips for ordering, queueing, getting there, and nearby alternatives for travelers seeking an authentic experience.",
@@ -1433,7 +1433,7 @@
     {
       "id": "enishi_kyoto_en",
       "lang": "en",
-      "title": "Enishi Kyoto — Kyoto Shoyu ramen guide",
+      "title": "Enishi Kyoto — Kyoto Shoyu Ramen in Nakagyo: What to Order & When to Go",
       "lat": 35.0011,
       "lng": 135.7511,
       "categories": [
@@ -1444,7 +1444,7 @@
       "youtube_id": "ikEarPiDuWE",
       "address": "Kyoto, Nakagyo",
       "published": "2026-07-27",
-      "summary": "Enishi Kyoto in Kyoto: Shoyu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Kyoto-style shoyu ramen with lighter, salt-forward broth—a regional alternative to creamy tonkotsu bowls.",
       "link": "/ramen/enishi_kyoto_en"
     },
     {
@@ -1730,7 +1730,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/oreshiki_jun.jpg",
-      "youtube_id": "",
+      "youtube_id": "XqdMiXeaV-4",
       "address": "Tokyo, Chiyoda",
       "published": "2026-04-19",
       "summary": "Tokyo Oreshiki JUN — 돈코츠 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -1747,7 +1747,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/oreshiki_jun.jpg",
-      "youtube_id": "",
+      "youtube_id": "XqdMiXeaV-4",
       "address": "Tokyo, Chiyoda",
       "published": "2026-04-19",
       "summary": "Oreshiki JUN in Tokyo: Tonkotsu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -1773,18 +1773,18 @@
     {
       "id": "nakiryu_en",
       "lang": "en",
-      "title": "Nakiryu Tokyo: The Original Chicken Ramen – Inside Japan's Most Famous Shop",
+      "title": "Nakiryu Tokyo: Michelin-Starred Tantanmen in Otsuka — Queue and Ordering Guide",
       "lat": 35.7322,
       "lng": 139.7291,
       "categories": [
-        "Chicken",
-        "Premium"
+        "Premium",
+        "Shoyu"
       ],
       "thumbnail": "/static/images/nakiryu.jpg",
       "youtube_id": "",
       "address": "Tokyo, Toshima",
       "published": "2026-04-19",
-      "summary": "Nakiryu in Tokyo: Chicken ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Nakiryu in Minami-Otsuka is famous for its tantanmen (about ¥1,300) and held a Michelin star for several years. Queue tips, what to order and how to get there.",
       "link": "/ramen/nakiryu_en"
     },
     {
@@ -2104,7 +2104,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/ramen_tatsunoya.jpg",
-      "youtube_id": "",
+      "youtube_id": "NxT_Z5y0Nyw",
       "address": "Tokyo, Shinjuku",
       "published": "2026-04-14",
       "summary": "Tokyo Ramen Tatsunoya — 돈코츠 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -2121,7 +2121,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/ramen_tatsunoya.jpg",
-      "youtube_id": "",
+      "youtube_id": "NxT_Z5y0Nyw",
       "address": "Tokyo, Shinjuku",
       "published": "2026-04-14",
       "summary": "Ramen Tatsunoya in Tokyo: Tonkotsu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -2453,7 +2453,7 @@
     {
       "id": "ichiraku_ramen_en",
       "lang": "en",
-      "title": "Ichiraku Ramen Fukuoka: Visit Naruto's Real Favorite Ramen Shop",
+      "title": "Ichiraku Ramen Fukuoka: The 1970 Tonkotsu Shop Naruto Fans Visit",
       "lat": 33.6611,
       "lng": 130.4411,
       "categories": [
@@ -2464,7 +2464,7 @@
       "youtube_id": "",
       "address": "Fukuoka, Fukuoka",
       "published": "2026-04-14",
-      "summary": "Ichiraku Ramen in Fukuoka: Tonkotsu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Ichiraku Ramen has served tonkotsu in Fukuoka since 1970; its main shop is by Najima Bridge. How to order, what else to try, and the Naruto connection fans talk about.",
       "link": "/ramen/ichiraku_ramen_en"
     },
     {
@@ -2478,7 +2478,7 @@
         "현지인맛집"
       ],
       "thumbnail": "/static/images/hakodate_ramen_ajisai.jpg",
-      "youtube_id": "",
+      "youtube_id": "DxzutheF7Ck",
       "address": "Hokkaido, Hakodate",
       "published": "2026-04-14",
       "summary": "Hokkaido Hakodate Ramen Ajisai — 시오 라멘. 웨이팅·주문·추천 메뉴를 여행 전에 확인할 수 있는 실용 가이드입니다.",
@@ -2495,7 +2495,7 @@
         "Local Gem"
       ],
       "thumbnail": "/static/images/hakodate_ramen_ajisai.jpg",
-      "youtube_id": "",
+      "youtube_id": "DxzutheF7Ck",
       "address": "Hokkaido, Hakodate",
       "published": "2026-04-14",
       "summary": "Hakodate Ramen Ajisai in Hokkaido: Shio ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
@@ -2759,9 +2759,9 @@
     {
       "id": "mennoya_en",
       "lang": "en",
-      "title": "Mennoya Osaka: Beat the Queue & Order Premium Shoyu Ramen Like a Pro",
-      "lat": 34.6811,
-      "lng": 135.5111,
+      "title": "Mennoya Osaka: Beat the Queue & Order Shoyu Ramen Like a Pro",
+      "lat": 34.6663,
+      "lng": 135.517,
       "categories": [
         "Shoyu",
         "Local Gem"
@@ -2770,7 +2770,7 @@
       "youtube_id": "P6vaa5M9FqA",
       "address": "Osaka, Chuo",
       "published": "2026-04-12",
-      "summary": "Mennoya in Osaka: Shoyu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Mennoya in Uehonmachi, Osaka makes light, additive-free chicken shoyu ramen and a sudachi tsukemen with house-made noodles. What to order and when to go.",
       "link": "/ramen/mennoya_en"
     },
     {
@@ -2997,7 +2997,7 @@
     {
       "id": "ebisoba_ichigen_en",
       "lang": "en",
-      "title": "Ebisoba Ichigen Menu Guide: How to Order Sapporo's Best Shrimp Ramen",
+      "title": "Ebisoba Ichigen Sapporo: Miso Ramen Menu & Complete Ordering Guide",
       "lat": 43.0511,
       "lng": 141.3411,
       "categories": [
@@ -3008,7 +3008,7 @@
       "youtube_id": "pAmYj2xtASw",
       "address": "Hokkaido, Sapporo",
       "published": "2026-04-12",
-      "summary": "Ebisoba Ichigen in Hokkaido: Miso ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Ebisoba Ichigen serves authentic Sapporo miso ramen with rich broth, butter, and corn toppings.",
       "link": "/ramen/ebisoba_ichigen_en"
     },
     {
@@ -3031,7 +3031,7 @@
     {
       "id": "butayama_en",
       "lang": "en",
-      "title": "Butayama — Tokyo Tonkotsu ramen guide",
+      "title": "Butayama Tonkotsu Ramen in Shinjuku: Complete Tokyo Guide",
       "lat": 35.6944,
       "lng": 139.7022,
       "categories": [
@@ -3042,7 +3042,7 @@
       "youtube_id": "4oauxx4FyD0",
       "address": "Tokyo, Shinjuku",
       "published": "2026-04-12",
-      "summary": "Butayama in Tokyo: Tonkotsu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Butayama brings authentic Hakata-style tonkotsu ramen to Shinjuku with a rich, creamy broth and tender pork.",
       "link": "/ramen/butayama_en"
     },
     {
@@ -3065,7 +3065,7 @@
     {
       "id": "bankara_ramen_en",
       "lang": "en",
-      "title": "Bankara Ramen — Tokyo Tonkotsu ramen guide",
+      "title": "Bankara Ramen Ikebukuro — Late-Night Tokyo Tonkotsu & Kakuni Pork",
       "lat": 35.7311,
       "lng": 139.7111,
       "categories": [
@@ -3076,7 +3076,7 @@
       "youtube_id": "SR9sxuqkkgs",
       "address": "Tokyo, Toshima",
       "published": "2026-04-12",
-      "summary": "Bankara Ramen in Tokyo: Tonkotsu ramen — practical guide to queues, ordering, and what to try. Confirm hours on Google Maps before visiting.",
+      "summary": "Bankara in Ikebukuro serves rich tonkotsu-shoyu with back fat and braised pork belly (kakuni) until late. What to order, the garlic trick, and when to go.",
       "link": "/ramen/bankara_ramen_en"
     },
     {

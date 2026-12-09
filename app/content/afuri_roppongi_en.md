@@ -5,78 +5,50 @@ categories:
 - Shio
 - Premium
 date: '2026-11-07'
-image_prompt: A 45-degree angle dramatic macro shot of Afuri's Yuzu Shio Ramen, featuring
-  a clear, golden dashi broth shimmering with micro-droplets of fat, delicate thin-cut
-  noodles, a perfectly seared slice of charcoal-grilled pork chashu, a vibrant soft-boiled
-  ajitama egg split open to reveal a jammy golden yolk, fresh green mizuna leaves,
-  and a sliver of yellow yuzu peel. Set against a minimalist dark wooden counter under
-  warm, focused spotlighting, capturing the steam rising gently from the bowl.
+image_prompt: A 45-degree angle dramatic macro shot of Afuri's Yuzu Shio Ramen, featuring a clear, golden dashi broth shimmering with micro-droplets of fat, delicate thin-cut noodles, a perfectly seared slice of charcoal-grilled pork chashu, a vibrant soft-boiled ajitama egg split open to reveal a jammy golden yolk, fresh green mizuna leaves, and a sliver of yellow yuzu peel. Set against a minimalist dark wooden counter under warm, focused spotlighting, capturing the steam rising gently from the bowl.
 lang: en
 lat: 35.6611
 lng: 139.7311
 shop_name: Afuri Roppongi
-summary: Explore Afuri Roppongi, famous for its yuzu shio ramen. Get practical tips
-  on what to order, queue management, how to reach it, and nearby alternatives.
+summary: AFURI Roppongi Crossing serves AFURI's yuzu shio ramen 3 minutes from Roppongi Station, with long hours and card payment. What's in the bowl, prices and when to go.
 thumbnail: /static/images/afuri_roppongi.jpg
-title: 'Afuri Roppongi: Tokyo''s Signature Yuzu Shio Ramen – Fresh, Citrus-Infused
-  & Light'
-one_liner: Shio ramen at Afuri Roppongi, Tokyo. Verify hours and holidays on Maps
-  before you go.
-what_to_order: Shio (salt) ramen for a lighter, clearer broth.
+title: 'Afuri Roppongi: Tokyo''s Signature Yuzu Shio Ramen – Fresh, Citrus-Infused & Light'
+one_liner: Shio ramen at Afuri Roppongi, Tokyo. Verify hours and holidays on Maps before you go.
+what_to_order: Yuzu shio ramen; yuzu shoyu for a little more depth.
 good_for: Trip planning before you land
 seo_title: 'Afuri Roppongi: Tokyo''s Famous Yuzu Shio Ramen – Fresh & Light Guide'
-seo_description: 'Afuri Roppongi: Bright yuzu shio ramen in Tokyo. Learn the tanrei
-  vs. maro broth choice, how to order, and why locals love it.'
+seo_description: 'Afuri Roppongi: Bright yuzu shio ramen in Tokyo. Learn the tanrei vs. maro broth choice, how to order, and why locals love it.'
 slug: afuri_roppongi
-description: 'Afuri Roppongi: Citrus-bright yuzu shio ramen in Tokyo''s Minato. Learn
-  the tanrei vs. maro broth choice, ordering, and why locals love it.'
+description: 'Afuri Roppongi: Citrus-bright yuzu shio ramen in Tokyo''s Minato. Learn the tanrei vs. maro broth choice, ordering, and why locals love it.'
 ---
-Afuri Roppongi stands out for its signature yuzu shio ramen—a refreshing alternative to Japan's heavier broths. This citrus-infused, salt-based style appeals to travelers seeking lighter flavors.
 
-Afuri's yuzu shio ramen offers a refreshing departure from Japan's heavier broths. Yuzu citrus brings brightness and aromatics to the salt-based (shio) broth—a signature style that influenced ramen across Japan. It's especially popular with travelers seeking lighter flavors.
+AFURI is the chain that made **yuzu shio ramen** famous: a clear, golden salt broth finished with fresh yuzu citrus. AFURI started in 2001 in Kanagawa — the name comes from Mt. Afuri (Mt. Ōyama), whose spring water the founder used — and now has shops across Tokyo and abroad. The Roppongi Crossing shop is one of the easiest to use: right by Roppongi Station, open long hours, and set up for card payment.
 
-## Overview
-Afuri Roppongi, in Tokyo's bustling Minato district, offers a uniquely refreshing ramen experience. It stands out with its signature Yuzu Shio Ramen, a 'Premium' dish known for quality ingredients and refined flavors.
+**At a glance**
 
-Afuri's appeal lies in its clear, salt-based (shio) broth, infused with the bright, aromatic zest of yuzu citrus. This creates an exceptionally clean, invigorating flavor, popular with locals and travelers. It's an excellent choice for lighter ramen or a departure from heavier tonkotsu or miso styles. While Afuri operates multiple branches, Roppongi offers a reliable spot. Always confirm specific menu details and operating hours for this particular branch.
+| | |
+| :--- | :--- |
+| Signature | Yuzu shio ramen (柚子塩らーめん) |
+| Also on the menu | Yuzu shoyu, plain shio and shoyu, tsukemen, seasonal bowls; vegan options at many AFURI shops |
+| Where | Roppongi 4-9-4, UF Bldg 4, 1F — about 3 minutes from Roppongi Station (Hibiya Line) |
+| Seating | About 19 counter seats |
+| Payment | Credit cards, IC cards (Suica etc.) and QR payments accepted |
+| Hours | Listings show 11:00–23:00, with later closing on Friday and Saturday nights; check before a late visit |
 
-## What to order
-At Afuri Roppongi, prioritize the **Yuzu Shio Ramen**—the shop's most famous dish.
+## What's in the yuzu shio ramen
 
-Ordering uses a ticket vending machine, typical in Japanese ramen shops:
-1.  **Insert Money:** Place cash into the machine.
-2.  **Select Ramen:** Find "Yuzu Shio Ramen."
-3.  **Choose Broth Type:** Key decision:
-    *   **Tanrei (淡麗):** Classic, clear, lighter broth; yuzu and chicken flavors shine. Recommended for first-timers.
-    *   **Maro (まろ味):** Slightly richer with chicken oil for deeper flavor, yet still fresh.
-4.  **Add Toppings:** Standard bowls include chashu (pork), menma, mitsuba, and nori. Popular additions:
-    *   **Ajitama (味玉):** Seasoned soft-boiled egg. Highly recommended.
-    *   **Extra Chashu:** Afuri's grilled pork is a highlight.
-5.  **Noodles:** Thin, whole-wheat noodles are standard.
-6.  **Retrieve Ticket:** Collect ticket(s) and change.
-7.  **Hand to Staff:** Present tickets to staff to be seated.
+The broth is a light chicken stock with vegetables, kombu and dried sardines. The salt tare blends sea salts with white tamari soy, and fresh yuzu is added at the end, so the bowl smells bright and citrusy before you taste it. Thin noodles, a slice of grilled chashu, half a seasoned egg, mizuna and menma keep it clean rather than rich.
 
-Budget ¥1,000 to ¥1,500 for a bowl with an optional topping.
+It is the opposite of a heavy tonkotsu, which is exactly why it is popular with travellers who have already had a few rich bowls. For a little more depth, try the **yuzu shoyu**; if you don't want citrus at all, the plain **shio** shows the broth by itself.
 
-## Visit tips
-For a smooth visit to Afuri Roppongi, consider these practical tips:
+## Price
 
-**Queue Management:**
-*   **Peak Hours:** Expect lines during peak lunch (12-1:30 PM) and dinner (6-8:30 PM), especially weekends.
-*   **Avoid Lines:** Visit before 11 AM, late afternoon (2:30-5:30 PM), or late evening (after 9 PM).
-*   **Wait Time:** Allow 20-30 minutes for queues. If too long, explore alternatives.
+AFURI sits at the upper end of a standard bowl. In 2022 the yuzu shio ramen was ¥1,080; prices have risen since, and restaurant listings now put a typical visit at ¥1,000–¥1,500 per person. Drinks include a yuzu highball and yuzu ale if you want the full experience. Check the ticket machine for current prices.
 
-**Getting There:**
-*   **Location:** Afuri Roppongi is in Tokyo's Minato district. Access via **Roppongi Station** (Hibiya or Toei Oedo Line).
-*   **Directions:** Use Google Maps from your location or the station exit.
-*   **Combine with Activities:** Roppongi offers art, shopping (Roppongi Hills), and nightlife. Integrate your visit into a Minato itinerary.
+## When to go
 
-**Shop Etiquette & Hours:**
-*   **Order Promptly:** Be ready at the vending machine.
-*   **Eat Efficiently:** Enjoy your meal, but avoid lingering if others are waiting.
-*   **Verify Hours:** Always check Google Maps for hours, last order, and rest days (定休日). Screenshot the listing.
+Lunch (12:00–13:30) and the post-drinks rush late on Friday and Saturday are the busiest times. The counter turns over quickly, so even with a short line you'll usually be seated within 15–20 minutes. If you are staying near Roppongi Hills or Tokyo Midtown, this is one of the easiest quality bowls in the area.
 
-**Nearby Ramen Alternatives:**
-If Afuri's line is long or you prefer a different style:
-*   **Mouko Tanmen Nakamoto (蒙古タンメン中本):** Offers intensely spicy Miso Tanmen. A fiery contrast. Details: [Mouko Tanmen Nakamoto](/ramen/mouko_tanmen_nakamoto_en).
-*   **Nakiryu (鳴龍):** A Michelin-starred shop, known for refined tantanmen (spicy, sesame broth). Expect significant queues. Info: [Nakiryu](/ramen/nakiryu_en).
+## Other AFURI shops and nearby ramen
+
+Harajuku, Ebisu, Naka-Meguro and Shinjuku also have AFURI shops if Roppongi doesn't fit your day — see [Afuri Harajuku](/ramen/afuri_harajuku_en). For more light, clear bowls, read our [shio ramen guide](/guide/shio_refinement_en), or browse all [Tokyo ramen shops](/area/tokyo).
