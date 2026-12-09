@@ -237,6 +237,28 @@ AREAS: dict[str, dict] = {
 OTHER_LABEL = {"en": "Other regions", "ko": "그 밖의 지역"}
 
 
+# Korean content files use Korean category names.
+CATEGORY_ALIASES = {
+    "돈코츠": "Tonkotsu",
+    "쇼유": "Shoyu",
+    "미소": "Miso",
+    "시오": "Shio",
+    "츠케멘": "Tsukemen",
+    "치킨라멘": "Chicken",
+    "치킨 라멘": "Chicken",
+    "프리미엄": "Premium",
+    "심야영업": "Late Night",
+    "비건": "Vegan",
+    "혼밥성지": "Solo Friendly",
+    "현지인맛집": "Local Gem",
+}
+
+
+def canonical_category(cat: str) -> str:
+    cat = str(cat or "").strip()
+    return CATEGORY_ALIASES.get(cat, cat)
+
+
 def label(key: str, lang: str) -> str:
     return STYLE_LABELS.get(key, {}).get(lang) or key
 
@@ -247,7 +269,7 @@ def shop_rows(ramens: list[dict], lang: str) -> list[dict]:
     for r in ramens:
         if r.get("lang") != lang or not r.get("link"):
             continue
-        cats = [c for c in (r.get("categories") or []) if c]
+        cats = [canonical_category(c) for c in (r.get("categories") or []) if c]
         area = area_for(r.get("lat"), r.get("lng"))
         rows.append({
             "id": r["id"],

@@ -45,3 +45,11 @@ def test_sitemap_has_hubs(client):
     xml = client.get("/sitemap.xml").get_data(as_text=True)
     assert "https://okramen.net/finder</loc>" in xml
     assert "https://okramen.net/area/tokyo?lang=ko</loc>" in xml
+
+
+def test_korean_categories_map_to_filters(client):
+    ko = client.get("/finder?lang=ko").get_data(as_text=True)
+    assert 'data-styles="Tonkotsu' in ko
+    assert "돈코츠(돼지뼈)" in ko
+    tokyo_ko = client.get("/area/tokyo?lang=ko").get_data(as_text=True)
+    assert "쇼유(간장)" in tokyo_ko
