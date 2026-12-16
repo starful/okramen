@@ -40,7 +40,6 @@ def _claude_md(prompt: str) -> str:
     return generate_md_text(prompt)
 
 
-MODEL = "gemini-2.5-flash"
 MAX_ATTEMPTS = 2
 
 FLAVOR_KEYS = {

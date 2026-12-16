@@ -16,9 +16,6 @@ EXCLUDE_FILES =[
 MAX_WIDTH = 800  
 QUALITY = 75     
 
-def get_size_kb(filepath):
-    return os.path.getsize(filepath) / 1024
-
 def optimize_images():
     print(f"📸 이미지 최적화 시작... 폴더: {IMAGES_DIR}")
     print("-" * 50)
