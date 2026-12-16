@@ -31,8 +31,6 @@ def _claude_md(prompt: str) -> str:
     from site_llm import generate_md_text
     return generate_md_text(prompt)
 
-# GEMINI_API_KEY no longer required for MD (Claude CLI)
-MODEL = "gemini-2.5-flash"
 MAX_ATTEMPTS = 2
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
