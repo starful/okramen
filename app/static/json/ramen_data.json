@@ -5,35 +5,35 @@
     {
       "id": "ramen_kamukura_ko",
       "lang": "ko",
-      "title": "라멘 카무쿠라(Ramen Kamukura) 완전 가이드: 도톤보리 심야 시오라멘",
+      "title": "라멘 카무쿠라(Ramen Kamukura) 완전 가이드: 도톤보리 심야 배추 쇼유라멘",
       "lat": 34.6686495,
       "lng": 135.5029649,
       "categories": [
-        "시오",
+        "쇼유",
         "심야영업"
       ],
       "thumbnail": "/static/images/ramen_kamukura.jpg",
       "youtube_id": "",
       "address": "1-chōme-7-25 Dōtonbori, Chuo Ward, Osaka, 542-0071",
       "published": "2026-12-17",
-      "summary": "도톤보리 한복판에서 새벽까지 깔끔한 시오라멘을 맛볼 수 있는 곳, 웨이팅 타이밍만 잘 잡으면 금방 들어갈 수 있다.",
+      "summary": "도톤보리 한복판에서 새벽까지 배추를 듬뿍 넣은 담백한 간장 라멘을 맛볼 수 있는 곳, 웨이팅 타이밍만 잘 잡으면 금방 들어갈 수 있다.",
       "link": "/ramen/ramen_kamukura_ko"
     },
     {
       "id": "ramen_kamukura_en",
       "lang": "en",
-      "title": "Ramen Kamukura Dotonbori: Late-Night Shio Ramen Guide for Osaka Visitors",
+      "title": "Ramen Kamukura Dotonbori: Late-Night Soy-Cabbage Ramen Guide for Osaka Visitors",
       "lat": 34.6686495,
       "lng": 135.5029649,
       "categories": [
-        "Shio",
+        "Shoyu",
         "Late Night"
       ],
       "thumbnail": "/static/images/ramen_kamukura.jpg",
       "youtube_id": "",
       "address": "1-chōme-7-25 Dōtonbori, Chuo Ward, Osaka, 542-0071",
       "published": "2026-12-17",
-      "summary": "Ramen Kamukura in Dotonbori serves a lighter shio bowl topped with cabbage, and it's open deep into the night when most Osaka kitchens have already closed.",
+      "summary": "Ramen Kamukura in Dotonbori serves a light soy-based bowl loaded with napa cabbage, and it's open deep into the night when most Osaka kitchens have already closed.",
       "link": "/ramen/ramen_kamukura_en"
     },
     {
