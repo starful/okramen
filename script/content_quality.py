@@ -106,6 +106,10 @@ FORBIDDEN_HEADINGS = frozenset(
 GUIDE_MIN_CHARS = 4000
 RAMEN_MIN_CHARS = 3500
 SIBLING_FILL_MIN_CHARS = 5000
+# Korean says the same thing in about half the characters of English (site median body: en ~2080, ko ~1000),
+# so the English floors made every new Korean shop page fail too_short and the ko page was never saved.
+RAMEN_MIN_CHARS_KO = 1600
+SIBLING_FILL_MIN_CHARS_KO = 2300
 MIN_H2 = 3
 
 HANGUL_RE = re.compile(r"[\uac00-\ud7a3]")
@@ -201,7 +205,9 @@ def find_banned_phrases(text: str) -> list[str]:
     return [p for p in BANNED_PHRASES if p.lower() in low]
 
 
-def min_chars_for(*, kind: str, sibling_exists: bool = False) -> int:
+def min_chars_for(*, kind: str, sibling_exists: bool = False, lang: str = "en") -> int:
+    if kind == "ramen" and lang == "ko":
+        return SIBLING_FILL_MIN_CHARS_KO if sibling_exists else RAMEN_MIN_CHARS_KO
     if sibling_exists:
         return SIBLING_FILL_MIN_CHARS
     return GUIDE_MIN_CHARS if kind == "guide" else RAMEN_MIN_CHARS
@@ -216,7 +222,7 @@ def quality_issues(
 ) -> list[str]:
     text = (body or "").strip()
     issues: list[str] = []
-    floor = min_chars if min_chars is not None else min_chars_for(kind=kind)
+    floor = min_chars if min_chars is not None else min_chars_for(kind=kind, lang=lang)
 
     if len(text) < floor:
         issues.append(f"too_short:{len(text)}<{floor}")
@@ -275,7 +281,7 @@ def validate_generated_markdown(
             body,
             kind=kind,
             lang=lang,
-            min_chars=min_chars_for(kind=kind, sibling_exists=sibling_exists),
+            min_chars=min_chars_for(kind=kind, sibling_exists=sibling_exists, lang=lang),
         )
     )
     return (len(errors) == 0), errors

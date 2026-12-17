@@ -20,9 +20,9 @@ sys.path.insert(0, os.path.join(BASE_DIR, "app"))
 from ai_pipeline_common import claude_md as _claude_md, emit_pipeline_result as _emit_pipeline_result  # noqa: E402
 from content_quality import (  # noqa: E402
     QUALITY_PROMPT_RULES,
-    RAMEN_MIN_CHARS,
     has_real_shop_data,
     is_non_ramen_slug,
+    min_chars_for,
     strip_code_fences,
     validate_generated_markdown,
 )
@@ -115,11 +115,7 @@ def build_ramen_prompt(
     cats = parse_categories(features, lang)
     lang_full = "Korean" if lang == "ko" else "English"
     filling = _sibling_exists(safe_name, lang)
-    length_hint = (
-        f"at least {RAMEN_MIN_CHARS + 1500} characters"
-        if filling
-        else f"at least {RAMEN_MIN_CHARS} characters"
-    )
+    length_hint = f"at least {min_chars_for(kind='ramen', sibling_exists=filling, lang=lang)} characters"
     today = datetime.now().strftime("%Y-%m-%d")
     feedback_block = f"\n[FIX PREVIOUS AT]\n{feedback}\n" if feedback else ""
 

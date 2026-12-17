@@ -100,3 +100,13 @@ def test_generate_ramen_article_binds_filling_sibling(tmp_path, monkeypatch):
     assert "sibling_exists" in seen
     assert seen["sibling_exists"] is False
     assert (tmp_path / "hakodate_ramen_kamome_en.md").is_file()
+
+
+def test_min_chars_for_korean_ramen_floor():
+    from content_quality import min_chars_for
+
+    assert min_chars_for(kind="ramen", lang="ko") == 1600
+    assert min_chars_for(kind="ramen", sibling_exists=True, lang="ko") == 2300
+    assert min_chars_for(kind="ramen", lang="en") == 3500
+    assert min_chars_for(kind="ramen", sibling_exists=True, lang="en") == 5000
+    assert min_chars_for(kind="guide", lang="ko") == 4000
