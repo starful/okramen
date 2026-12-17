@@ -49,6 +49,21 @@ RAMEN_THEME_MARKERS = (
     "돈코츠",
     "쇼유",
     "시오",
+    "미소",
+    # Ramen shop names / styles that carry no "ramen" word (e.g. Gonokami Seisakusho, 五ノ神製作所).
+    "seisakusho",
+    "seisakusyo",
+    "chuka soba",
+    "chukasoba",
+    "mazesoba",
+    "abura soba",
+    "aburasoba",
+    "tantanmen",
+    "iekei",
+    "탄탄멘",
+    "마제소바",
+    "아부라소바",
+    "이에케이",
 )
 
 # Other verticals — never generate as ramen shops.
