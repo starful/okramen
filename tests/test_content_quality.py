@@ -29,6 +29,18 @@ def test_non_ramen_slug():
     assert not is_non_ramen_slug("ichiran_shinjuku", "Ichiran Shinjuku")
 
 
+def test_ramen_shop_without_ramen_word_in_name():
+    addr = "5-chome-33-16 Sendagaya, Shibuya City, Tokyo 151-0051"
+    # Gonokami Seisakusho (shrimp tsukemen) was skipped as off-theme when its tags had no flavor word.
+    assert not is_non_ramen_slug("gonokami_seisakusyo", "Gonokami Seisakusyo", features="", address=addr)
+    assert not is_non_ramen_slug("gonokami_seisakusho", "Gonokami Seisakusho", features="Premium", address=addr)
+    assert not is_non_ramen_slug("menya_x", "Kirari", features="미소, 혼밥")
+    assert not is_non_ramen_slug("some_shop", "Some Shop", features="mazesoba")
+    # Off-theme words still win over the new markers.
+    assert is_non_ramen_slug("coffee_seisakusho", "Coffee Seisakusho")
+    assert is_non_ramen_slug("sukiyabashi_jiro", "Sukiyabashi Jiro", features="sushi")
+
+
 def test_has_real_shop_data():
     assert has_real_shop_data(lat=35.6909, lng=139.7018, address="Tokyo, Shinjuku")
     assert not has_real_shop_data(lat=0, lng=0, address="Tokyo, Shinjuku")
