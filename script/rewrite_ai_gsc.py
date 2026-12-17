@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "script"))
+from ai_pipeline_common import claude_md as _claude_md  # noqa: E402
 from gsc_cleanup_plan import GSC_ZIP, classify, lang_from_stem  # noqa: E402
 
 load_dotenv(ROOT / ".env")
@@ -25,17 +26,6 @@ load_dotenv(ROOT / ".env")
 _thread_local = threading.local()
 HANGUL = re.compile(r"[\uac00-\ud7a3]")
 BILINGUAL_HEADER = re.compile(r"^## .+ / [\uac00-\ud7a3]", re.M)
-
-
-def _claude_md(prompt: str) -> str:
-    """MD text via Claude CLI subscription (not Claude API)."""
-    import sys
-    from pathlib import Path
-    _shared = Path(__file__).resolve().parents[2] / "_shared"
-    if str(_shared) not in sys.path:
-        sys.path.insert(0, str(_shared))
-    from site_llm import generate_md_text
-    return generate_md_text(prompt)
 
 
 def clean_response(text: str) -> str:

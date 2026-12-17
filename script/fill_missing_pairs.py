@@ -27,15 +27,12 @@ sys.path.insert(0, SCRIPT_DIR)
 # Re-read API key after generators import (their load_dotenv must not win over okadmin)
 load_dotenv(WORK_ROOT.parent / "okadmin" / ".env", override=True)
 
+from content_slugs import slugify_shop_name as _safe_name  # noqa: E402
 from guide_generator import GUIDE_CONTENT_DIR, generate_guide_article  # noqa: E402
 from ramen_generator import CONTENT_DIR, generate_ramen_article  # noqa: E402
 
 RAMEN_WORKERS = int(os.environ.get("RAMEN_MAX_WORKERS", "2"))
 GUIDE_WORKERS = int(os.environ.get("GUIDE_MAX_WORKERS", "2"))
-
-
-def _safe_name(name: str) -> str:
-    return name.lower().replace(" ", "_").replace("'", "").replace(",", "")
 
 
 def _orphan_langs(content_dir: str) -> list[tuple[str, str]]:
