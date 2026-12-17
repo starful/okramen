@@ -17,6 +17,7 @@ CONTENT_DIR = os.path.join(BASE_DIR, "app", "content")
 sys.path.insert(0, SCRIPT_DIR)
 sys.path.insert(0, os.path.join(BASE_DIR, "app"))
 
+from ai_pipeline_common import claude_md as _claude_md, emit_pipeline_result as _emit_pipeline_result  # noqa: E402
 from content_quality import (  # noqa: E402
     QUALITY_PROMPT_RULES,
     RAMEN_MIN_CHARS,
@@ -25,20 +26,10 @@ from content_quality import (  # noqa: E402
     strip_code_fences,
     validate_generated_markdown,
 )
+from content_slugs import slugify_shop_name  # noqa: E402
 from topic_queue_csv import resolve as resolve_queue_csv  # noqa: E402
 
 load_dotenv()
-
-def _claude_md(prompt: str) -> str:
-    """MD text via Claude CLI subscription (not Claude API)."""
-    import sys
-    from pathlib import Path
-    _shared = Path(__file__).resolve().parents[2] / "_shared"
-    if str(_shared) not in sys.path:
-        sys.path.insert(0, str(_shared))
-    from site_llm import generate_md_text
-    return generate_md_text(prompt)
-
 
 MAX_ATTEMPTS = 2
 
@@ -73,15 +64,6 @@ VIBE_KEYS = {
 
 DEFAULT_FLAVOR = ("Tonkotsu", "돈코츠")
 DEFAULT_VIBE = ("Local Gem", "현지인맛집")
-
-
-def _emit_pipeline_result(**kwargs):
-    try:
-        from generation_result import emit_generation_result
-
-        emit_generation_result(**kwargs)
-    except ImportError:
-        pass
 
 
 def parse_categories(features: str, lang: str) -> list[str]:
@@ -256,7 +238,7 @@ def run_generator(limit=10):
             name = (row.get("Name") or "").strip()
             if not name:
                 continue
-            safe_name = name.lower().replace(" ", "_").replace("'", "").replace(",", "")
+            safe_name = slugify_shop_name(name)
             lat = row.get("Lat", "")
             lng = row.get("Lng", "")
             address = row.get("Address", "")

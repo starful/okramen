@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY")
 
+from content_slugs import safe_names_from_content_dir, slugify_shop_name
 from topic_queue_csv import resolve as resolve_topic_csv
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -119,16 +120,7 @@ def fetch_all_images():
     failed = 0
 
     # MD 파일이 존재하는 라멘의 safe_name 목록 추출 (언어 suffix 제거)
-    md_safe_names = set()
-    if os.path.exists(CONTENT_DIR):
-        for fname in os.listdir(CONTENT_DIR):
-            if fname.endswith('.md'):
-                # 예: ramen_takahashi_ginza_ko.md → ramen_takahashi_ginza
-                base = fname.replace('.md', '')
-                for lang in ['_ko', '_en', '_ja']:
-                    if base.endswith(lang):
-                        md_safe_names.add(base[:-len(lang)])
-                        break
+    md_safe_names = safe_names_from_content_dir(CONTENT_DIR)
 
     # CSV에서 MD가 있는 라멘만 필터링
     with open(_items_csv_path(), mode='r', encoding='utf-8-sig') as f:
@@ -140,7 +132,7 @@ def fetch_all_images():
         name = (row.get('Name') or '').strip()
         if not name:
             continue
-        safe_name = name.lower().replace(" ", "_").replace("'", "").replace(",", "")
+        safe_name = slugify_shop_name(name)
         if safe_name in md_safe_names:
             rows.append(row)
 
@@ -156,7 +148,7 @@ def fetch_all_images():
         if not name or not lat or not lng:
             continue
 
-        safe_name = name.lower().replace(" ", "_").replace("'", "").replace(",", "")
+        safe_name = slugify_shop_name(name)
         save_path = os.path.join(IMAGES_DIR, f"{safe_name}.jpg")
 
         print(f"[{i:03d}/{total}] {name}")

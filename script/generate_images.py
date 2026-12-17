@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 import random
 import frontmatter
@@ -18,6 +19,9 @@ SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR    = os.path.dirname(SCRIPT_DIR)
 CONTENT_DIR = os.path.join(BASE_DIR, 'app', 'content')
 IMAGES_DIR  = os.path.join(BASE_DIR, 'app', 'static', 'images')
+
+sys.path.insert(0, SCRIPT_DIR)
+from content_slugs import safe_names_from_content_dir  # noqa: E402
 
 PROTECTED = {'logo.png', 'logo.svg', 'favicon.ico', 'default.jpg', 'default.png', 'og_image.png'}
 
@@ -140,15 +144,7 @@ def generate_all_images():
     os.makedirs(IMAGES_DIR, exist_ok=True)
 
     # MD 파일 기준 safe_name 추출
-    safe_names = set()
-    if os.path.exists(CONTENT_DIR):
-        for fname in os.listdir(CONTENT_DIR):
-            if fname.endswith('.md'):
-                base = fname.replace('.md', '')
-                for lang in ['_ko', '_en', '_ja']:
-                    if base.endswith(lang):
-                        safe_names.add(base[:-len(lang)])
-                        break
+    safe_names = safe_names_from_content_dir(CONTENT_DIR)
 
     targets = sorted(safe_names)
     total = len(targets)

@@ -10,6 +10,7 @@ from datetime import datetime
 
 from dotenv import load_dotenv
 
+from ai_pipeline_common import claude_md as _claude_md, emit_pipeline_result as _emit_pipeline_result
 from content_quality import (
     GUIDE_MIN_CHARS,
     QUALITY_PROMPT_RULES,
@@ -21,30 +22,11 @@ from topic_queue_csv import resolve as resolve_queue_csv
 
 load_dotenv()
 
-def _claude_md(prompt: str) -> str:
-    """MD text via Claude CLI subscription (not Claude API)."""
-    import sys
-    from pathlib import Path
-    _shared = Path(__file__).resolve().parents[2] / "_shared"
-    if str(_shared) not in sys.path:
-        sys.path.insert(0, str(_shared))
-    from site_llm import generate_md_text
-    return generate_md_text(prompt)
-
 MAX_ATTEMPTS = 2
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR)
 GUIDE_CONTENT_DIR = os.path.join(BASE_DIR, "app", "content", "guides")
-
-
-def _emit_pipeline_result(**kwargs):
-    try:
-        from generation_result import emit_generation_result
-
-        emit_generation_result(**kwargs)
-    except ImportError:
-        pass
 
 
 def _guides_csv_path() -> str:
