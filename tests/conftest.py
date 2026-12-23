@@ -4,11 +4,10 @@ import sys
 import pytest
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-APP_DIR = ROOT_DIR / "app"
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-from __init__ import app as flask_app
+from app import app as flask_app
 
 
 @pytest.fixture()
