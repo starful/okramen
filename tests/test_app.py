@@ -47,7 +47,7 @@ def test_guide_index_renders_cached_guides(client):
     assert response.status_code == 200
     html = response.get_data(as_text=True)
     assert "/guide/ramen_etiquette_en" in html
-    assert "The Art of the Slurp" in html
+    assert "Japanese Ramen Etiquette Guide" in html
 
 
 def test_reactions_api(client):

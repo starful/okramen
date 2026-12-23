@@ -615,6 +615,10 @@ def ramen_detail(ramen_id):
         ),
         **amazon_context(kind="shop", lang=lang),
     )
+
+
+@app.route('/card/<ramen_id>')
+def ramen_social_card(ramen_id):
     """Lightweight share landing page for X/OG crawlers."""
     post, base_id = prepare_ramen_card_post(CONTENT_DIR, ramen_id)
     if post is None:
