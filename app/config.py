@@ -7,6 +7,7 @@ import os
 SITE_URL = os.environ.get("SITE_URL", "https://okramen.net").rstrip("/")
 GCS_ASSET_PREFIX = "okramen"
 FAMILY_SITE_ID = "okramen"
+AGODA_SITE_CID = "1976212"  # Agoda Partners ID of this site
 
 # [설정] 경로 설정
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
