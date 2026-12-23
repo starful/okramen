@@ -12,7 +12,7 @@ Python 3.10, Flask, Jinja, vanilla JavaScript, Google Maps. No database for cont
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python script/build_data.py
 gunicorn --bind 127.0.0.1:8080 app:app
 ```
@@ -24,8 +24,6 @@ Open http://localhost:8080. The map needs `GOOGLE_MAPS_API_KEY`; other pages wor
 ```bash
 python script/build_data.py && pytest -q
 ```
-
-Five tests fail on `main` as of 2026-12-23: `test_guide_index_renders_cached_guides`, `test_non_ramen_slug`, `test_card_guide_redirect`, `test_guide_detail_has_social_meta` and `test_social_card_page`.
 
 ## Layout
 
@@ -41,7 +39,7 @@ app/
   ramen_hubs.py          area pages and finder
   seo_service.py         titles and descriptions
   legacy_redirects.py    old URLs to 301
-  a8_affiliate.py  agoda_partners.py  amazon_affiliate.py
+  pick_links.py  agoda_partners.py  amazon_affiliate.py
   reactions.py           like button
   family_sites.py        links between the OK sites
   static/  templates/
@@ -129,10 +127,8 @@ Put local values in `.env`.
 |---|---|
 | `build_data.py`, `build_sitemap.py` | Markdown to JSON, sitemap |
 | `ramen_generator.py`, `guide_generator.py` | Write new pages |
-| `fill_missing_pairs.py` | Write the missing language version |
 | `fetch_images.py`, `generate_images.py`, `optimize_images.py` | Photos and illustrations |
-| `rewrite_ramen_practical.py`, `rewrite_ai_gsc.py` | Rewrite existing pages |
-| `gsc_cleanup_plan.py`, `shrink_gsc.py` | Plan and apply page removal |
+| `rewrite_ramen_practical.py` | Rewrite existing pages |
 
 The writing scripts import `site_llm` from a shared folder next to the repository. It is not part of this repository, so a plain clone can run, build and test the site but cannot generate articles.
 
@@ -144,7 +140,7 @@ Merging to `main` does not deploy. A deploy uploads the local folder with Cloud 
 ./deploy.sh --deploy-only
 ```
 
-The build makes the data, the sitemap and the image, then updates Cloud Run. It does not run the tests, so run them first. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files.
+The build runs the tests first and stops if they fail. Then it makes the data, the sitemap and the image, and updates Cloud Run. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files.
 
 ## After a deploy
 

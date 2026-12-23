@@ -1,8 +1,4 @@
-"""Affiliate banner context for OK Ramen — Agoda Partners only.
-
-The module/function names (``a8_banners_context``) are kept so templates and
-routes keep working; A8.net itself is retired (no px.a8.net URLs or pixels).
-"""
+"""Affiliate banner context for OK Ramen — Agoda Partners only."""
 
 from __future__ import annotations
 
@@ -49,7 +45,7 @@ def _agoda_banner(
     }
 
 
-def a8_banners_context(
+def pick_links_context(
     *,
     lang: str = "en",
     lat: float | None = None,
@@ -57,20 +53,16 @@ def a8_banners_context(
 ) -> dict[str, Any]:
     if not _enabled():
         return {
-            "show_a8_banners": False,
-            "a8_banners": [],
-            "agoda_cta": None,
-            "show_agoda_cta": False,
+            "show_pick_links": False,
+            "pick_links": [],
         }
     is_ko = (lang or "en").lower() in ("ko", "kr")
     agoda = _agoda_banner(lang=lang, lat=lat, lng=lng)
     return {
-        "show_a8_banners": True,
-        "a8_banners": [agoda],
-        "a8_banners_title": "라멘 여행 제휴" if is_ko else "Ramen trip partners",
-        "a8_banners_note": (
+        "show_pick_links": True,
+        "pick_links": [agoda],
+        "pick_links_title": "라멘 여행 제휴" if is_ko else "Ramen trip partners",
+        "pick_links_note": (
             "제휴 광고 · 새 탭에서 열림" if is_ko else "Affiliate ads · opens in new tab"
         ),
-        "agoda_cta": agoda,
-        "show_agoda_cta": True,
     }

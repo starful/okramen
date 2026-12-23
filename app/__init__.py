@@ -369,9 +369,9 @@ try:
 except ImportError:
     from family_sites import cross_links_for, inject_family_context
 try:
-    from .a8_affiliate import a8_banners_context
+    from .pick_links import pick_links_context
 except ImportError:
-    from a8_affiliate import a8_banners_context
+    from pick_links import pick_links_context
 try:
     from .amazon_affiliate import amazon_context
 except ImportError:
@@ -561,7 +561,7 @@ def guide_detail(guide_id):
         cross_site_links=cross_links_for(FAMILY_SITE_ID, lang),
         **inject_family_context(FAMILY_SITE_ID, lang),
         **share_ctx,
-        **a8_banners_context(lang=lang),
+        **pick_links_context(lang=lang),
         **amazon_context(
             kind="instant" if "instant" in guide_id.lower() else "guide",
             lang=lang,
@@ -608,7 +608,7 @@ def ramen_detail(ramen_id):
         **inject_family_context(FAMILY_SITE_ID, lang),
         **og_image_context(SITE_URL, base_id),
         **share_ctx,
-        **a8_banners_context(
+        **pick_links_context(
             lang=lang,
             lat=post.get("lat"),
             lng=post.get("lng"),
@@ -673,7 +673,7 @@ def social_image(slug):
 
 @app.route('/static/images/<path:filename>')
 def serve_images(filename):
-    """이미지는 GCS가 기준 — okadmin 업로드 즉시 반영."""
+    """이미지는 GCS가 기준 — 업로드 즉시 반영."""
     images_root = os.path.join(STATIC_DIR, 'images')
     if any(x in filename for x in ['favicon', 'apple-touch']):
         try:

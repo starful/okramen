@@ -5,7 +5,6 @@ gunicorn
 flask-compress
 python-frontmatter
 markdown
-pytest
 firebase-admin
 Pillow
 google-cloud-firestore
