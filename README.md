@@ -29,7 +29,10 @@ python script/build_data.py && pytest -q
 
 ```text
 app/
-  __init__.py            app, routes, startup cache, sitemap
+  __init__.py            creates the app
+  config.py              settings, paths, featured shops
+  ramen_store.py         startup cache and card lists
+  routes/                pages, shops, guides, images and sitemap
   content/               <id>_en.md, <id>_ko.md
   content/guides/        guide articles
   ramen_service.py       loads shops and related shops
