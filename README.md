@@ -1,148 +1,156 @@
-# OKRamen
+# OK Ramen
 
-| | |
-|--|--|
-| **Live** | [https://okramen.net](https://okramen.net) |
-| **GitHub** | [starful/okramen](https://github.com/starful/okramen) |
-| **Hub ID** | `okramen` |
-| **GA4** | Property `530015360` · GSC `sc-domain:okramen.net` |
-| **GCS** | `ok-project-assets/okramen/` · Places: `restaurant`, `food` |
+Map of ramen shops in Japan for travelers, with guides. English and Korean. Live at [okramen.net](https://okramen.net).
 
-Interactive ramen discovery platform for Japan with map-based browsing, bilingual content, and markdown-first publishing.
+This README is the only development document for the site.
 
-## What This Project Does
+## Stack
 
-- Serves ramen shop data through a Flask API and renders an interactive Google Map on the homepage.
-- Supports bilingual ramen and guide content (`en` / `ko`) with language-aware links.
-- Uses markdown files with frontmatter as the source of truth (no database).
-- Builds static JSON (`app/static/json/ramen_data.json`) from markdown for fast read performance.
-- Provides operational scripts for AI content generation, image generation/fetch/optimization, and deployment.
+Python 3.10, Flask, Jinja, vanilla JavaScript, Google Maps. No database for content: Markdown is compiled to JSON. Runs on Cloud Run.
 
-## Tech Stack
-
-- Backend: Python, Flask, Gunicorn, Flask-Compress
-- Frontend: Jinja templates + Vanilla JavaScript (ES modules)
-- Content: Markdown + YAML frontmatter
-- AI tooling: Gemini-based generation scripts
-- Infra: Docker, Google Cloud Build, Cloud Run
-
-## Quick Start
-
-### 1) Install
+## Run locally
 
 ```bash
-git clone https://github.com/starful/okramen.git
-cd okramen
-python -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 2) Configure Environment Variables
-
-Create `.env` in repository root:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
-GOOGLE_MAPS_API_KEY=your_google_maps_js_api_key
-SITE_URL=https://okramen.net
-PORT=8080
-```
-
-Notes:
-- `GOOGLE_MAPS_API_KEY` is required for map rendering on `/`.
-- `SITE_URL` is used by the dynamic sitemap endpoint (`/sitemap.xml`).
-- `PORT` defaults to `8080` if not set.
-
-### 3) Build Data + Run App
-
-```bash
 python script/build_data.py
-python app/__init__.py
+gunicorn --bind 127.0.0.1:8080 app:app
 ```
 
-Open `http://localhost:8080`.
+Open http://localhost:8080. The map needs `GOOGLE_MAPS_API_KEY`; other pages work without it. Restart the server after a content change: pages are cached at startup.
 
-### 4) Run Tests
+## Test
 
 ```bash
-pytest -q
+python script/build_data.py && pytest -q
 ```
 
-## Main Runtime Flow
+Five tests fail on `main` as of 2026-12-23: `test_guide_index_renders_cached_guides`, `test_non_ramen_slug`, `test_card_guide_redirect`, `test_guide_detail_has_social_meta` and `test_social_card_page`.
 
-1. Markdown files are stored in `app/content`.
-2. `script/build_data.py` compiles ramen markdown into `app/static/json/ramen_data.json`.
-3. Flask loads cached ramen/guide data at startup (`app/__init__.py`).
-4. Frontend requests `/api/ramens` and renders map/list via `app/static/js/main.js`.
-5. SEO/Index routes are exposed through `robots.txt` and dynamic `sitemap.xml`.
-
-## Key Directories
+## Layout
 
 ```text
 app/
-  __init__.py              Flask app, routes, caching, sitemap
-  content/                 Markdown source content (ramen + guides)
-  static/
-    css/                   Styles
-    images/                Static image assets
-    js/main.js             Frontend app logic
-    json/ramen_data.json   Built data file
-    robots.txt             Crawl policy
-  templates/               Jinja templates
-script/
-  build_data.py            Markdown -> JSON compiler
-  ramen_generator.py       Ramen markdown generation
-  guide_generator.py       Guide markdown generation
-  generate_images.py       AI image generation
-  fetch_images.py          Remote image fetching helpers
-  optimize_images.py       Compression/resize pipeline
-Dockerfile                 Container runtime config
-cloudbuild.yaml            Cloud Build pipeline
-deploy.sh                  Deployment helper script
+  __init__.py            app, routes, startup cache, sitemap
+  content/               <id>_en.md, <id>_ko.md
+  content/guides/        guide articles
+  ramen_service.py       loads shops and related shops
+  guide_service.py       loads and renders guides
+  ramen_md.py            shop Markdown parser
+  ramen_practical.py     quick visit fields and style labels
+  ramen_hubs.py          area pages and finder
+  seo_service.py         titles and descriptions
+  legacy_redirects.py    old URLs to 301
+  a8_affiliate.py  agoda_partners.py  amazon_affiliate.py
+  reactions.py           like button
+  family_sites.py        links between the OK sites
+  static/  templates/
+script/                  build, writing, images
+visitkit/                anonymous visit log
+tests/
 ```
 
-## Useful Commands
+## Pages
+
+| Path | Content |
+|---|---|
+| `/` | Map, filters, list |
+| `/ramen/<id>` | Shop page. The id ends in `_en` or `_ko` |
+| `/guide`, `/guide/<id>` | Guides |
+| `/area/<slug>`, `/finder` | Area pages, ramen finder |
+| `/compare` | Compare up to three shops |
+| `/api/ramens` | Map data (noindex) |
+| `/api/reactions/<slug>` | Like counts |
+| `/social/<slug>.jpg` | Share images |
+| `/sitemap.xml`, `/robots.txt`, `/ads.txt` | Crawlers |
+
+## Content format
+
+Shop:
+
+```yaml
+---
+shop_name: Afuri Harajuku
+title: ...
+lang: en
+date: '2026-03-28'
+address: 3-63-1 Sendagaya, Shibuya City, Tokyo 151-0051, Japan
+lat: 35.6715
+lng: 139.7032
+categories: [Shio, Premium]
+thumbnail: /static/images/afuri_harajuku.jpg
+summary: ...
+one_liner: ...
+what_to_order: ...
+good_for: ...
+youtube_id: ...         # optional
+seo_title: ...          # optional, cut at 60 characters
+seo_description: ...    # optional, cut at 160 characters
+---
+```
+
+A guide needs `lang`, `title`, `date` and `summary`. Start the body at H2.
+
+- Categories: Tonkotsu, Shoyu, Miso, Shio, Tsukemen, Chicken, Vegan, Local Gem, Premium, Late Night, Solo Friendly.
+- Ids are lower case with `_`. The image has the same name as the id.
+- A shop needs a real address and coordinates.
+
+`script/content_quality.py` checks length, at least three H2 headings, banned phrases, the language of the text and whether the page is about ramen.
+
+## Editing rules
+
+- Markdown in `app/content` is the source. Run `python script/build_data.py` after editing it.
+- Do not change `date`. Change `updated` only when the body really changed.
+- Do not change URLs, canonical, robots or hreflang without a redirect plan.
+- Keep language versions of a page in step.
+- Do not invent prices, opening hours, visits or authors. Link to the official source instead.
+- Never commit `.env`, key files, databases or logs. Check `git status` before every commit.
+
+## Settings
+
+Put local values in `.env`.
+
+| Name | Use |
+|---|---|
+| `GOOGLE_MAPS_API_KEY` | Browser map |
+| `GOOGLE_PLACES_API_KEY` | Shop lookup and photos |
+| `GCP_PROJECT`, `GCP_LOCATION` | Image generation |
+| `AFFILIATE_OKRAMEN_ENABLED`, `AMAZON_OKRAMEN_ENABLED` | Affiliate boxes on or off |
+| `AGODA_PARTNERS_CID`, `AMAZON_JP_TAG` | Affiliate accounts |
+| `RAMEN_MAX_WORKERS`, `GUIDE_MAX_WORKERS`, `CONTENT_LIMIT` | Limits for the writing scripts |
+| `STORE_BACKEND`, `FIRESTORE_COLLECTION`, `FIRESTORE_PROJECT` | Visit log storage (SQLite locally, Firestore in production) |
+| `VISITLOG_SECRET` or `SESSION_SECRET` | Signs visit-log requests |
+| `REACTIONS_COLLECTION` | Firestore collection for the like button |
+| `SITE_URL`, `PORT` | Canonical base URL, server port (8080) |
+
+## Scripts
+
+| Script | Use |
+|---|---|
+| `build_data.py`, `build_sitemap.py` | Markdown to JSON, sitemap |
+| `ramen_generator.py`, `guide_generator.py` | Write new pages |
+| `fill_missing_pairs.py` | Write the missing language version |
+| `fetch_images.py`, `generate_images.py`, `optimize_images.py` | Photos and illustrations |
+| `rewrite_ramen_practical.py`, `rewrite_ai_gsc.py` | Rewrite existing pages |
+| `gsc_cleanup_plan.py`, `shrink_gsc.py` | Plan and apply page removal |
+
+The writing scripts import `site_llm` from a shared folder next to the repository. It is not part of this repository, so a plain clone can run, build and test the site but cannot generate articles.
+
+## Deploy
+
+Merging to `main` does not deploy. A deploy uploads the local folder with Cloud Build:
 
 ```bash
-# Rebuild ramen JSON from markdown
-python script/build_data.py
-
-# Run local server
-python app/__init__.py
-
-# Run tests
-pytest -q
+./deploy.sh --deploy-only
 ```
 
-## Deployment
+The build makes the data, the sitemap and the image, then updates Cloud Run. It does not run the tests, so run them first. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files.
 
-- Production runtime uses `gunicorn` in `Dockerfile`.
-- Cloud deployment is configured via `cloudbuild.yaml` (Cloud Build -> Cloud Run).
-- `deploy.sh` contains project-specific automation flow.
+## After a deploy
 
-Before deploy:
-- Ensure `GOOGLE_MAPS_API_KEY` and `SITE_URL` are set in runtime environment.
-- Rebuild JSON (`python script/build_data.py`) if content changed.
-
-## SEO and Indexing
-
-- `app/static/robots.txt` points crawlers to `/sitemap.xml`.
-- `/sitemap.xml` is dynamically generated from cached ramen and guide data.
-- Templates include canonical and robots metadata for primary pages.
-
-## Development Notes
-
-- The app currently relies on startup-time in-memory caches.
-- If markdown content changes while server is running, restart the app to refresh caches.
-- Keep markdown frontmatter consistent (`id`, `lang`, `title`, `summary`, etc.) for stable rendering.
-
-## OK Admin (Work Hub)
-
-- **Pipeline:** `ramen_generator` → guides → Places images → `generate_images` → optimize → build
-- **Git / Deploy:** OK Admin **Git** tab (Ship prep, Review & merge) · **Deploy** tab from `main`
-- See [okadmin/README.md](../okadmin/README.md)
+1. Open `/`, one shop, one guide, `/sitemap.xml` and `/robots.txt`.
+2. Resubmit the sitemap in Search Console. Do not use the Indexing API; it is not for this type of page.
 
 ## License
 
-© 2026 OKRamen Project. All rights reserved.
+All rights reserved.
