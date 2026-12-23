@@ -51,6 +51,8 @@ RAMEN_THEME_MARKERS = (
     "시오",
     "미소",
     # Ramen shop names / styles that carry no "ramen" word (e.g. Gonokami Seisakusho, 五ノ神製作所).
+    # Chains whose name has no "ramen" word.
+    "ichiran",
     "seisakusho",
     "seisakusyo",
     "chuka soba",

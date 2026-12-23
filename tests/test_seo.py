@@ -19,7 +19,7 @@ def test_guide_detail_has_social_meta(client):
     assert "share-bar" in html
     assert 'name="twitter:image"' in html
     assert "/guide/ramen_etiquette_en" in html
-    assert "The Art of the Slurp" in html
+    assert "Japanese Ramen Etiquette Guide" in html
 
 
 def test_konbini_ramen_how_to_guides_render(client):
