@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbs.db from Windows
+Thumbs.db
+
+# IDE/Editor specific files
+.vscode/
+.idea/
+
+# Log files
+*.log
+npm-debug.log*
+
+# Dependency directories
+node_modules/
+
+
+.github/
+.git/
+
+cloudbuild.yaml
+Dockerfile
+command.txt
+.dockerignore
+.gcloudignore
+.git
+.env
+.zip
+
+
+
+# macOS Finder custom folder icon (Icon + CR; Icon? matches one trailing char)
+Icon?
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Secrets: never commit
+.env
+.env.*
+starful-*.json
+*service-account*.json
+*credentials*.json
